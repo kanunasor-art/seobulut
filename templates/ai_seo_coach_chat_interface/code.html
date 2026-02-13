@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SEOCloud | AI SEO Coach</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#39AEA9",
+                        "user-bubble": "#557B83",
+                        "alert-mint": "#A2D5AB",
+                        "cream": "#E5EFC1",
+                        "background-dark": "#1A1A1A",
+                        "sidebar-dark": "#141414",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        :root {
+            --primary-color: #39AEA9;
+            --user-color: #557B83;
+            --mint-color: #A2D5AB;
+            --bg-dark: #1A1A1A;
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--bg-dark);
+        }
+        .chat-gradient {
+            background: radial-gradient(circle at top left, rgba(57, 174, 169, 0.05) 0%, transparent 40%);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(162, 213, 171, 0.2);
+            border-radius: 10px;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-background-dark text-slate-100 h-screen overflow-hidden flex font-display">
+<aside class="w-16 md:w-20 bg-sidebar-dark border-r border-white/5 flex flex-col items-center py-6 gap-8 z-50">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-icons text-background-dark font-bold">cloud</span>
+</div>
+<nav class="flex flex-col gap-6">
+<button class="p-2 text-slate-500 hover:text-primary transition-colors">
+<span class="material-icons">dashboard</span>
+</button>
+<button class="p-2 text-slate-500 hover:text-primary transition-colors">
+<span class="material-icons">language</span>
+</button>
+<button class="p-2 text-primary bg-primary/10 rounded-lg">
+<span class="material-icons">smart_toy</span>
+</button>
+<button class="p-2 text-slate-500 hover:text-primary transition-colors">
+<span class="material-icons">analytics</span>
+</button>
+<button class="p-2 text-slate-500 hover:text-primary transition-colors">
+<span class="material-icons">settings</span>
+</button>
+</nav>
+<div class="mt-auto">
+<img alt="Profile" class="w-10 h-10 rounded-full border-2 border-primary/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBC1J_Us2kFVo3FuOcV4t7DzWCFBabEFWuCxrPVCVbRk41BI7r_KsBfUn7pUV-pFMU45QrbdGgS_3H2yptwisUamb5TD5WmONlKKzkHhLYKbUFqc5VNWOL5wXj2B1PCIYTXo8S-sLVyDs67fDzYQeFh6fj4cHGe2Z_zd7btqTOOjlgIPEUhpwSHHQNBFnkzRAYGme41x5X3oG0sQIw4JrGUZ3c7n964e4Mh6S1dmDPBMduZ_RunnwdzK_1FQiffPdQ0lnGWCt2CRrg"/>
+</div>
+</aside>
+<main class="flex-1 flex overflow-hidden">
+<section class="flex-1 flex flex-col bg-background-dark relative chat-gradient">
+<header class="h-20 flex items-center justify-between px-8 border-b border-white/5 bg-background-dark/50 backdrop-blur-md">
+<div class="flex items-center gap-4">
+<div class="relative">
+<div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center border border-primary/30">
+<span class="material-icons text-primary text-3xl">auto_fix_high</span>
+</div>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-alert-mint rounded-full border-2 border-background-dark"></div>
+</div>
+<div>
+<h1 class="text-lg font-bold tracking-tight text-white">SEO Coach</h1>
+<p class="text-xs text-alert-mint font-medium flex items-center gap-1">
+<span class="w-1 h-1 bg-alert-mint rounded-full animate-pulse"></span>
+                            AI Assistant Online
+                        </p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 rounded-lg bg-primary text-background-dark text-sm font-bold hover:bg-cream transition-all">
+                        Upgrade Strategy
+                    </button>
+<button class="p-2 text-slate-500 hover:text-white">
+<span class="material-icons">more_vert</span>
+</button>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto p-8 flex flex-col gap-6 custom-scrollbar">
+<div class="flex gap-4 max-w-3xl">
+<div class="w-8 h-8 rounded-full bg-primary flex-shrink-0 flex items-center justify-center">
+<span class="material-icons text-background-dark text-sm">smart_toy</span>
+</div>
+<div class="flex flex-col gap-2">
+<div class="bg-primary/10 border border-primary/20 p-4 rounded-xl rounded-tl-none shadow-sm text-slate-200">
+<p class="text-sm leading-relaxed">Good morning, Alex. I've finished the morning audit of your PBN network. <b>3 sites</b> in the "Tech-Niche" category have shown a 12% increase in DR, but organic reach for <span class="text-alert-mint font-mono underline cursor-pointer">quantum-web.io</span> is stagnating.</p>
+<div class="mt-4 p-3 bg-background-dark/40 rounded-lg border border-dashed border-primary/30">
+<p class="text-xs text-primary mb-2 uppercase tracking-wider font-bold">Recommended Action</p>
+<p class="text-sm text-slate-300">I suggest adding 2 contextual high-authority backlinks from your 'Finance' cluster to boost relevancy. Shall I prepare the link placements?</p>
+</div>
+</div>
+<span class="text-[10px] text-slate-500 uppercase font-bold tracking-widest ml-1">SEO Coach • 09:15 AM</span>
+</div>
+</div>
+<div class="flex gap-4 max-w-3xl self-end flex-row-reverse">
+<div class="w-8 h-8 rounded-full bg-user-bubble flex-shrink-0 flex items-center justify-center overflow-hidden border border-white/10">
+<img alt="User" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB791xHnU0QodDI7PRefH3xeJ_0lHF81TzD0lwoUQ6VX92igHQurU3mFFvY-DuRJYF9xSoXF6ShdB-kQAVlK4PXKoIKuiRJfiOPkQarN3xiYW0HWSM4hUpPpxJWLaBZ2Wqee9RYi2jMPFLSCiERBmqVSpe9XbF8863zdoJeIQ9I6L5radT02_fNTwX3916DCnWcxLjyFXVLbS_RNlqq-km0ApRjNBbBTlFzJc0SqhG7M_jqyzvoogTqLF--privievpeUXgG93u63g"/>
+</div>
+<div class="flex flex-col gap-2 items-end">
+<div class="bg-user-bubble text-white p-4 rounded-xl rounded-tr-none shadow-lg">
+<p class="text-sm font-medium">Yes, please. Also, can you check why 'myblog2.com' hasn't had any activity recently?</p>
+</div>
+<span class="text-[10px] text-slate-500 uppercase font-bold tracking-widest mr-1">You • 09:17 AM</span>
+</div>
+</div>
+<div class="flex gap-4 max-w-3xl">
+<div class="w-8 h-8 rounded-full bg-primary flex-shrink-0 flex items-center justify-center">
+<span class="material-icons text-background-dark text-sm">smart_toy</span>
+</div>
+<div class="flex flex-col gap-2">
+<div class="bg-primary/10 border border-primary/20 p-4 rounded-xl rounded-tl-none shadow-sm text-slate-200">
+<p class="text-sm leading-relaxed mb-3">Checking <b>myblog2.com</b> status... It seems the automated content scheduler paused because the credit limit was reached. Here is the traffic trend for that domain:</p>
+<div class="w-full h-32 bg-background-dark/80 rounded-lg overflow-hidden relative flex items-end p-2 gap-1 border border-primary/10">
+<div class="w-1/6 bg-primary/20 h-3/4 rounded-t-sm"></div>
+<div class="w-1/6 bg-primary/30 h-1/2 rounded-t-sm"></div>
+<div class="w-1/6 bg-primary/40 h-2/3 rounded-t-sm"></div>
+<div class="w-1/6 bg-primary/60 h-1/3 rounded-t-sm"></div>
+<div class="w-1/6 bg-primary/80 h-1/4 rounded-t-sm animate-pulse"></div>
+<div class="w-1/6 bg-primary h-1/5 rounded-t-sm"></div>
+<div class="absolute top-2 right-2 text-[10px] font-bold text-alert-mint bg-alert-mint/10 px-1.5 py-0.5 rounded uppercase">-42% Drop</div>
+</div>
+</div>
+<span class="text-[10px] text-slate-500 uppercase font-bold tracking-widest ml-1">SEO Coach • 09:18 AM</span>
+</div>
+</div>
+</div>
+<div class="p-6 bg-sidebar-dark border-t border-white/5">
+<div class="flex gap-2 mb-4 overflow-x-auto pb-2 no-scrollbar">
+<button class="whitespace-nowrap px-3 py-1.5 rounded-full border border-primary/30 bg-primary/5 text-[11px] font-bold uppercase tracking-wider text-primary hover:bg-primary hover:text-background-dark transition-all">
+                        Analyze Portfolio Traffic
+                    </button>
+<button class="whitespace-nowrap px-3 py-1.5 rounded-full border border-primary/30 bg-primary/5 text-[11px] font-bold uppercase tracking-wider text-primary hover:bg-primary hover:text-background-dark transition-all">
+                        Check Backlink Health
+                    </button>
+<button class="whitespace-nowrap px-3 py-1.5 rounded-full border border-primary/30 bg-primary/5 text-[11px] font-bold uppercase tracking-wider text-primary hover:bg-primary hover:text-background-dark transition-all">
+                        PBN Hosting Status
+                    </button>
+</div>
+<div class="relative flex items-center">
+<button class="absolute left-4 text-slate-500 hover:text-primary transition-colors">
+<span class="material-icons">add_circle_outline</span>
+</button>
+<input class="w-full bg-white/5 border-none rounded-xl py-4 pl-12 pr-24 text-sm focus:ring-2 focus:ring-primary/40 text-white transition-all placeholder:text-slate-500" placeholder="Ask your SEO Coach anything..." type="text"/>
+<div class="absolute right-2 flex items-center gap-2">
+<button class="p-2 text-slate-500 hover:text-primary">
+<span class="material-icons">emoji_emotions</span>
+</button>
+<button class="bg-primary text-background-dark w-10 h-10 rounded-lg flex items-center justify-center shadow-lg shadow-primary/20 hover:scale-105 transition-transform">
+<span class="material-icons">send</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<aside class="w-80 border-l border-white/5 bg-sidebar-dark/50 backdrop-blur-sm flex flex-col hidden lg:flex">
+<div class="p-6 border-b border-white/5">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-sm font-bold uppercase tracking-widest text-slate-500">Proactive Alerts</h2>
+<span class="bg-alert-mint/20 text-alert-mint text-[10px] font-bold px-2 py-0.5 rounded-full">3 New</span>
+</div>
+<div class="flex flex-col gap-4">
+<div class="bg-alert-mint/5 border border-alert-mint/30 p-4 rounded-xl relative overflow-hidden group hover:bg-alert-mint/10 transition-colors">
+<div class="absolute top-0 left-0 w-1 h-full bg-alert-mint"></div>
+<h3 class="text-xs font-bold text-alert-mint mb-1">Critical Activity Gap</h3>
+<p class="text-xs text-slate-300"><b>myblog2.com</b> hasn't posted in 15 days. Link value is decaying.</p>
+<button class="mt-3 text-[10px] font-bold uppercase text-cream tracking-tighter hover:underline">Fix Now</button>
+</div>
+<div class="bg-white/5 border border-white/10 p-4 rounded-xl relative overflow-hidden group hover:border-white/20 transition-colors">
+<div class="absolute top-0 left-0 w-1 h-full bg-user-bubble"></div>
+<h3 class="text-xs font-bold text-user-bubble mb-1">Hosting Warning</h3>
+<p class="text-xs text-slate-400">Nameserver lag detected on 4 domains in London-Zone.</p>
+<button class="mt-3 text-[10px] font-bold uppercase text-primary tracking-tighter hover:underline">View Logs</button>
+</div>
+<div class="bg-white/5 border border-white/10 p-4 rounded-xl relative overflow-hidden group hover:border-white/20 transition-colors">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary"></div>
+<h3 class="text-xs font-bold text-primary mb-1">Indexing Success</h3>
+<p class="text-xs text-slate-400">12 new pages indexed on your high-DR hub.</p>
+<button class="mt-3 text-[10px] font-bold uppercase text-alert-mint tracking-tighter hover:underline">View Report</button>
+</div>
+</div>
+</div>
+<div class="p-6 flex-1 overflow-y-auto custom-scrollbar">
+<h2 class="text-sm font-bold uppercase tracking-widest text-slate-500 mb-6">Recent Discussions</h2>
+<div class="flex flex-col gap-3">
+<button class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 transition-colors text-left group">
+<div class="w-8 h-8 rounded bg-primary/10 flex items-center justify-center group-hover:bg-primary/20">
+<span class="material-icons text-slate-500 text-sm group-hover:text-primary">forum</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-xs font-semibold truncate text-slate-300">Backlink Strategy Oct 24</p>
+<p class="text-[10px] text-slate-500">Yesterday at 4:30 PM</p>
+</div>
+</button>
+<button class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 transition-colors text-left group">
+<div class="w-8 h-8 rounded bg-primary/10 flex items-center justify-center group-hover:bg-primary/20">
+<span class="material-icons text-slate-500 text-sm group-hover:text-primary">query_stats</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-xs font-semibold truncate text-slate-300">Domain Expiry Audit</p>
+<p class="text-[10px] text-slate-500">Monday at 11:15 AM</p>
+</div>
+</button>
+<button class="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 transition-colors text-left group">
+<div class="w-8 h-8 rounded bg-primary/10 flex items-center justify-center group-hover:bg-primary/20">
+<span class="material-icons text-slate-500 text-sm group-hover:text-primary">auto_awesome</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-xs font-semibold truncate text-slate-300">Niche Expansion Ideas</p>
+<p class="text-[10px] text-slate-500">22 Oct 2024</p>
+</div>
+</button>
+</div>
+</div>
+<div class="p-6">
+<div class="bg-gradient-to-br from-primary/10 to-transparent p-5 rounded-2xl border border-primary/20">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-icons text-primary text-sm">tips_and_updates</span>
+<span class="text-[10px] font-extrabold uppercase tracking-widest text-primary">Pro Tip</span>
+</div>
+<p class="text-xs leading-relaxed text-slate-400">
+                        Ask Coach to <b>"Simulate a core update"</b> to see how your portfolio would survive a major Google algorithm change.
+                    </p>
+</div>
+</div>
+</aside>
+</main>
+<div class="hidden" data-location="London"></div>
+
+</body></html>

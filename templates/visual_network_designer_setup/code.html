@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SEOCloud | Visual Network Designer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#39AEA9",
+                        "blog-node": "#A2D5AB",
+                        "money-node": "#39AEA9",
+                        "line-color": "#557B83",
+                        "accent-light": "#E5EFC1",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#1A1A1A",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        :root {
+            --primary: #39AEA9;
+            --blog: #A2D5AB;
+            --money: #39AEA9;
+            --lines: #557B83;
+            --bg: #1A1A1A;
+        }
+        .canvas-grid {
+            background-color: var(--bg);
+            background-image: radial-gradient(rgba(162, 213, 171, 0.05) 1px, transparent 0);
+            background-size: 32px 32px;
+        }
+        .node-glow {
+            box-shadow: 0 0 15px rgba(162, 213, 171, 0.2);
+        }
+        .money-site-glow {
+            box-shadow: 0 0 25px rgba(57, 174, 169, 0.4);
+        }
+        .flow-line {
+            stroke-dasharray: 5;
+            animation: dash 20s linear infinite;
+        }
+        @keyframes dash {
+            to {
+                stroke-dashoffset: -1000;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex flex-col overflow-hidden">
+<header class="h-16 border-b border-white/5 flex items-center justify-between px-6 bg-background-dark/80 backdrop-blur-md z-50">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 bg-money-node rounded flex items-center justify-center">
+<span class="material-icons text-background-dark font-bold text-xl">cloud</span>
+</div>
+<span class="text-xl font-bold tracking-tight">SEO<span class="text-blog-node">Cloud</span></span>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-xs uppercase tracking-[0.2em] text-blog-node font-bold mb-1">Step 2 / 5</span>
+<div class="flex items-center gap-2">
+<div class="h-1 w-8 bg-blog-node rounded-full"></div>
+<div class="h-1 w-16 bg-blog-node rounded-full"></div>
+<div class="h-1 w-8 bg-white/10 rounded-full"></div>
+<div class="h-1 w-8 bg-white/10 rounded-full"></div>
+<div class="h-1 w-8 bg-white/10 rounded-full"></div>
+</div>
+<span class="text-[10px] mt-1 text-slate-400">Design Your Blog Network</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-400 hover:text-white transition-colors">
+<span class="material-icons">help_outline</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-blog-node/30">
+<img alt="User" class="w-full h-full object-cover" data-alt="User profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXhWNrpxUUrFtVn2J8518AdWzAf9Lxk2iEjFeB06CcCxVHz6tZbdY99csDXJ4_5HAoxHML6eJLTof6HRLptGsxXPsWoKB7-rOflr0ZMqOsu9KuJfSP4_D_aBwv87jbM7zF9_4Z95yIYshRBZ_fB2wBdbEVTCHOrhl5Dua90J9K-0sZZrqjB6-olxd0YaC8kCxtznDMd6o-XOhdKfEXVHeeJsAyFwAk5GKEKrxoVZO3eB7kYJcjFpH54K3XqYAP1Mez4WAR-5WKYNQ"/>
+</div>
+</div>
+</header>
+<main class="flex-1 flex overflow-hidden">
+<aside class="w-72 border-r border-white/5 bg-background-dark/50 p-6 flex flex-col gap-6 overflow-y-auto">
+<div>
+<h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-4">Quick Templates</h3>
+<div class="space-y-4">
+<div class="group cursor-pointer border-2 border-primary rounded-xl p-4 bg-primary/5 hover:bg-primary/10 transition-all">
+<div class="flex justify-between items-start mb-2">
+<span class="material-icons text-primary">layers</span>
+<span class="text-[10px] px-2 py-0.5 rounded-full bg-primary text-background-dark font-bold">ACTIVE</span>
+</div>
+<h4 class="font-bold text-white mb-1">Pyramid</h4>
+<p class="text-xs text-slate-400">Aggressive link flow for rapid ranking in high-competition niches.</p>
+</div>
+<div class="group cursor-pointer border border-white/10 rounded-xl p-4 hover:border-primary/50 hover:bg-primary/5 transition-all">
+<div class="flex justify-between items-start mb-2">
+<span class="material-icons text-slate-400 group-hover:text-primary">hub</span>
+</div>
+<h4 class="font-bold text-white mb-1">Balanced</h4>
+<p class="text-xs text-slate-400">Diversified link profile focusing on stability and safety.</p>
+</div>
+<div class="group cursor-pointer border border-white/10 rounded-xl p-4 hover:border-primary/50 hover:bg-primary/5 transition-all">
+<div class="flex justify-between items-start mb-2">
+<span class="material-icons text-slate-400 group-hover:text-primary">account_tree</span>
+</div>
+<h4 class="font-bold text-white mb-1">Tiered</h4>
+<p class="text-xs text-slate-400">Multiple levels of authority to buffer your money site.</p>
+</div>
+<div class="group cursor-pointer border border-white/10 rounded-xl p-4 hover:border-primary/50 hover:bg-primary/5 transition-all border-dashed">
+<div class="flex justify-between items-start mb-2">
+<span class="material-icons text-slate-400 group-hover:text-primary">gesture</span>
+</div>
+<h4 class="font-bold text-white mb-1">Custom</h4>
+<p class="text-xs text-slate-400">Start from a clean slate and build your own architecture.</p>
+</div>
+</div>
+</div>
+<div class="mt-auto border-t border-white/5 pt-6">
+<div class="bg-white/5 rounded-lg p-4">
+<div class="flex items-center gap-2 mb-2 text-blog-node">
+<span class="material-icons text-sm">info</span>
+<span class="text-xs font-bold uppercase">Pro Tip</span>
+</div>
+<p class="text-xs text-slate-400 leading-relaxed">
+                    Use the "Tiered" approach if your niche has high volatility to prevent manual penalties.
+                </p>
+</div>
+</div>
+</aside>
+<section class="flex-1 relative canvas-grid overflow-hidden">
+<div class="absolute top-8 left-1/2 -translate-x-1/2 z-10 bg-background-dark/80 backdrop-blur-md border border-white/10 px-6 py-2 rounded-full flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-blog-node animate-pulse"></div>
+<span class="text-sm font-medium">Drag nodes to rearrange or use the sidebar to swap layouts</span>
+</div>
+<svg class="absolute inset-0 w-full h-full pointer-events-none">
+<defs>
+<marker id="arrowhead" markerHeight="7" markerWidth="10" orient="auto" refX="9" refY="3.5">
+<polygon fill="#557B83" points="0 0, 10 3.5, 0 7"></polygon>
+</marker>
+</defs>
+<line class="flow-line" marker-end="url(#arrowhead)" stroke="#557B83" stroke-opacity="0.6" stroke-width="2" x1="25%" x2="50%" y1="20%" y2="50%"></line>
+<line class="flow-line" marker-end="url(#arrowhead)" stroke="#557B83" stroke-opacity="0.6" stroke-width="2" x1="75%" x2="50%" y1="20%" y2="50%"></line>
+<line class="flow-line" marker-end="url(#arrowhead)" stroke="#557B83" stroke-opacity="0.6" stroke-width="2" x1="15%" x2="50%" y1="50%" y2="50%"></line>
+<line class="flow-line" marker-end="url(#arrowhead)" stroke="#557B83" stroke-opacity="0.6" stroke-width="2" x1="85%" x2="50%" y1="50%" y2="50%"></line>
+<line class="flow-line" marker-end="url(#arrowhead)" stroke="#557B83" stroke-opacity="0.6" stroke-width="2" x1="25%" x2="50%" y1="80%" y2="50%"></line>
+<line class="flow-line" marker-end="url(#arrowhead)" stroke="#557B83" stroke-opacity="0.6" stroke-width="2" x1="75%" x2="50%" y1="80%" y2="50%"></line>
+</svg>
+<div class="absolute inset-0 pointer-events-none">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-auto cursor-pointer group">
+<div class="w-32 h-32 rounded-full bg-background-dark border-4 border-money-node flex flex-col items-center justify-center money-site-glow group-hover:scale-105 transition-transform">
+<span class="material-icons text-money-node text-4xl">language</span>
+<div class="absolute -bottom-8 bg-background-dark border border-money-node/50 px-3 py-1 rounded text-[10px] font-bold text-white whitespace-nowrap">
+                        MONEY SITE: pixeltech.io
+                    </div>
+</div>
+</div>
+<div class="absolute top-[20%] left-[25%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto cursor-grab active:cursor-grabbing group">
+<div class="w-20 h-20 rounded-xl bg-[#252525] border border-blog-node/40 flex flex-col items-center justify-center node-glow group-hover:border-blog-node transition-all">
+<img class="w-8 h-8 rounded mb-1 opacity-80 group-hover:opacity-100" data-alt="Technology blog abstract logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyXjHhcyhYjebyUuuBdPu0EtkYTPhfyJrgtprlXxOCnUub1fjbxEoF9_iDEGT6P8E_q8F66zTfYiDSA0EdjnmIXMn8r5q86AFjXsYhRl5CZHF38l5Jpj8naSqcXngnLUaoG1ER1TNn5PJGnpq7zVNgK9DyrdR_KrL3erWeYNFLHf2_ufb2qeTebVhXqvybCeca1eDbR2COtpxXeQ5nNoihccU0lsfmwzq_HhnSaBG4zhk_LKJxqz0mwv5ruPKwDEN2aWIZy-dnuqQ"/>
+<div class="text-[9px] font-bold text-slate-300">TECH-PBN-01</div>
+<div class="text-[8px] text-blog-node">DR: 42</div>
+</div>
+</div>
+<div class="absolute top-[20%] left-[75%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto cursor-grab group">
+<div class="w-20 h-20 rounded-xl bg-[#252525] border border-blog-node/40 flex flex-col items-center justify-center node-glow group-hover:border-blog-node transition-all">
+<img class="w-8 h-8 rounded mb-1 opacity-80 group-hover:opacity-100" data-alt="Digital matrix or data pattern" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDujkz-XR_VwI_ulXNwzluwoZ0xOaKBild_EAIZBYHohAlurtmVJgwU81X_UpaQRVAvkdf8KihMZaL5kMi5EWgPe8OWi1wWrF8oMcsNnXSlV1-vwnWfqPMKFR-HPecZGQe60PdZ5QrgpBlYpQb5KbhezAV6w-YXeQIO7yx13E6_ZJdK3nEUXLWtCsR5q32xTWjfdqzg2rXlBT9_THTiaPYDcaJptYMxy3r8x_aTnadLzcyQMjYESf085x46DJZW9h7IHkfVkPSuIhs"/>
+<div class="text-[9px] font-bold text-slate-300">AI-INSIGHTS.NET</div>
+<div class="text-[8px] text-blog-node">DR: 38</div>
+</div>
+</div>
+<div class="absolute top-[50%] left-[15%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto cursor-grab group">
+<div class="w-20 h-20 rounded-xl bg-[#252525] border border-blog-node/40 flex flex-col items-center justify-center node-glow group-hover:border-blog-node transition-all">
+<img class="w-8 h-8 rounded mb-1 opacity-80 group-hover:opacity-100" data-alt="Cybersecurity icon abstract image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpo5S1_CGv2IdX_s5wRq6m2pMApon3rHfss9mY3XwbTKkvr54ZtGvyYGaSSDTecsRGGhS13EWgD_-qBhlpLsGteojT2pqm5kzZBGXVDCQbhL-PvJKAtFkgKEgFuhC4_gL_07cpR0xfStK05usE4o9jcJi3eFCQGBkk9faOV2Hg4ZzobDvVAb4uuelWHUBBbO4eD3tYiWPJfEC6sZ669rEPi5nEDA4YF83CLaDdPP2NbtyFGtL2PFW_OnYdPlDFLCQFqOhHKESvHV4"/>
+<div class="text-[9px] font-bold text-slate-300">CLOUD-BASE.ORG</div>
+<div class="text-[8px] text-blog-node">DR: 51</div>
+</div>
+</div>
+<div class="absolute top-[50%] left-[85%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto cursor-grab group">
+<div class="w-20 h-20 rounded-xl bg-[#252525] border border-blog-node/40 flex flex-col items-center justify-center node-glow group-hover:border-blog-node transition-all">
+<img class="w-8 h-8 rounded mb-1 opacity-80 group-hover:opacity-100" data-alt="Abstract space or futuristic globe" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOX4nLPeysweXr2usKfLICw0RjrOwWg_Iwp2qszJ6onihuv9Vq0PS8csvxM3_Cxub5aQUgG5o3ObChihynC9HgZxWmUmA4YObgUq3CMViRj8MPu0Dt9mKNHqy_7FG8Ma4lVXA0Wg7saoUOyn7HDo3xl9EFAJZ_GeBEoMMOdQ_OV_W_bY4OWi7Mb6q4zJu6z3ndtBI-1_G_-Ix15-By5l894DWT0JK0SdKKISWO-xanWQCBtMudyEl56SeEsyavjvyvaC-_7EEguZM"/>
+<div class="text-[9px] font-bold text-slate-300">DATA-HUB.IO</div>
+<div class="text-[8px] text-blog-node">DR: 44</div>
+</div>
+</div>
+<div class="absolute top-[80%] left-[25%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto cursor-grab group">
+<div class="w-20 h-20 rounded-xl bg-[#252525] border border-blog-node/40 flex flex-col items-center justify-center node-glow group-hover:border-blog-node transition-all">
+<img class="w-8 h-8 rounded mb-1 opacity-80 group-hover:opacity-100" data-alt="Coding or software abstract visual" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOoCZGIUopio2h2n6CXI90HFx50nfPdTZHH0Jv1dyT5mPx45_1HjHuPTga4OIrr9BlUeXv-O1EhyLgpXcdnq_gxRP-Mptm8_Ymhs9l2LUTiH_BphG20_Hzm2OYzfuBez9-3f3HQi4sJ-dsQXoLDAd3Dr9UdJuWiaJKYZ4mao8eLzGyeVr-ZBTrCy5vqnwrOoHsQhZhjyTGAMCNosr7W_aAKgB6wu8S0LlG3TGU5Y5P3YvqdDBa7Nur90O83u8VsPD26BRObqR22gc"/>
+<div class="text-[9px] font-bold text-slate-300">DEV-FLOW.COM</div>
+<div class="text-[8px] text-blog-node">DR: 36</div>
+</div>
+</div>
+<div class="absolute top-[80%] left-[75%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto cursor-grab group">
+<div class="w-20 h-20 rounded-xl bg-[#252525] border border-blog-node/40 flex flex-col items-center justify-center node-glow group-hover:border-blog-node transition-all">
+<img class="w-8 h-8 rounded mb-1 opacity-80 group-hover:opacity-100" data-alt="Modern workspace desktop setup image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXRBK-BCozqn8uQl57wxbWwi19uKzH-tZ2eX3TJ9G2womp4VBM9T0Ynpt94cVjMDQe3zi5H6fsBOVCfP-2f2OKa231vNDhM0s8r95JKIcsEPwi9rjy_iY93qdLoDvxpfXf9LycHXk9y6aATzYSKCsCleQGJ3mOTJXxwLUPLqU0tb25leSN6AhEFuRpD708TomXWxb-PPRz0Sff4XJHfkJbdsKjB7PsiklrTIUuAgC1tPS9G-6kHNOWUwdTjB98lBOe4WEApgPRWVU"/>
+<div class="text-[9px] font-bold text-slate-300">WEB-CORE.NET</div>
+<div class="text-[8px] text-blog-node">DR: 47</div>
+</div>
+</div>
+</div>
+<div class="absolute bottom-6 right-6 flex flex-col gap-2">
+<button class="w-10 h-10 bg-[#252525] border border-white/10 rounded-lg flex items-center justify-center hover:bg-white/5 transition-colors">
+<span class="material-icons text-slate-300">add</span>
+</button>
+<button class="w-10 h-10 bg-[#252525] border border-white/10 rounded-lg flex items-center justify-center hover:bg-white/5 transition-colors">
+<span class="material-icons text-slate-300">remove</span>
+</button>
+<div class="w-px h-4 bg-white/10 mx-auto my-1"></div>
+<button class="w-10 h-10 bg-[#252525] border border-white/10 rounded-lg flex items-center justify-center hover:bg-white/5 transition-colors">
+<span class="material-icons text-slate-300">filter_center_focus</span>
+</button>
+<button class="w-10 h-10 bg-[#252525] border border-white/10 rounded-lg flex items-center justify-center hover:bg-white/5 transition-colors">
+<span class="material-icons text-slate-300">grid_4x4</span>
+</button>
+</div>
+</section>
+</main>
+<footer class="h-20 bg-background-dark border-t border-white/5 px-8 flex items-center justify-between z-50">
+<div class="flex items-center gap-6">
+<div class="flex flex-col">
+<span class="text-xs text-slate-400 font-medium">Selected Architecture</span>
+<span class="text-sm font-bold text-white">Pyramid (Standard)</span>
+</div>
+<div class="h-8 w-px bg-white/10"></div>
+<div class="flex flex-col">
+<span class="text-xs text-slate-400 font-medium">Total Nodes</span>
+<span class="text-sm font-bold text-white">6 PBNs → 1 Money Site</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-6 py-2 rounded-lg border border-white/10 text-white font-medium hover:bg-white/5 transition-all">
+            Back to Dashboard
+        </button>
+<button class="px-8 py-2 rounded-lg bg-money-node text-background-dark font-bold hover:shadow-[0_0_20px_rgba(57,174,169,0.4)] transition-all flex items-center gap-2">
+            Generate Network
+            <span class="material-icons text-lg">bolt</span>
+</button>
+</div>
+</footer>
+
+</body></html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Setup Wizard - SEOCloud Blog Config</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#a4d6cd",
+                        "background-light": "#f6f7f7",
+                        "background-dark": "#151d1b",
+                        "accent-cream": "#E5EFC1",
+                        "neutral-charcoal": "#1c2624",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        .form-checkbox, .form-radio {
+            color: #a4d6cd;
+            background-color: transparent;
+            border-color: rgba(164, 214, 205, 0.4);
+        }
+        .form-checkbox:checked, .form-radio:checked {
+            background-color: #a4d6cd;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #151d1b;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #2a3835;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-accent-cream min-h-screen flex flex-col font-display">
+<!-- Header / Navigation -->
+<header class="border-b border-primary/10 bg-white/5 backdrop-blur-md sticky top-0 z-50">
+<div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-icons-outlined text-background-dark font-bold text-2xl">architecture</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xl font-extrabold tracking-tight text-primary">SEOCloud</span>
+<span class="text-[10px] uppercase tracking-[0.2em] opacity-60">PBN Management</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex flex-col items-end">
+<span class="text-sm font-medium">Session: Admin_01</span>
+<span class="text-xs opacity-50">v2.4.0 (Stable)</span>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-primary/20 p-0.5">
+<img class="w-full h-full rounded-full object-cover" data-alt="User profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBb64MzWZevL1ILqB7myQSGQFKTBD2xPrGSWKp7i9PH7o6VaAGbA2J0UJhOBIOcxEF-Nw8fJTsC6_wdF4Z57S1EK5G2S0ZFS1yHZ8dVZFmvP9vAsF3xzXS-ZHlU0nfvo7QYZeQqFJ8KAYSHUITI76pDgsb8T7Do9DyeWrvWav0jiJT0n_FFhOGBJP66Y9Wr17tV61XSd6cZx44aBBWCaatYXXW7OIVQjk2ZIu70-E3ULKviawqHEGrLUfWjNOHaqi48mcjFs3IDpvE"/>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-grow flex flex-col items-center py-12 px-6">
+<!-- Progress Stepper -->
+<div class="w-full max-w-4xl mb-12">
+<div class="flex items-center justify-between relative">
+<!-- Progress Line Background -->
+<div class="absolute top-1/2 left-0 w-full h-0.5 bg-primary/10 -translate-y-1/2"></div>
+<!-- Active Progress Line -->
+<div class="absolute top-1/2 left-0 w-[50%] h-0.5 bg-primary -translate-y-1/2 transition-all duration-500"></div>
+<!-- Steps -->
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-10 h-10 rounded-full bg-primary text-background-dark flex items-center justify-center font-bold shadow-[0_0_15px_rgba(164,214,205,0.4)]">
+<span class="material-icons-outlined text-sm">check</span>
+</div>
+<span class="mt-2 text-xs font-semibold uppercase tracking-wider text-primary">Domain</span>
+</div>
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-10 h-10 rounded-full bg-primary text-background-dark flex items-center justify-center font-bold shadow-[0_0_15px_rgba(164,214,205,0.4)]">
+<span class="material-icons-outlined text-sm">check</span>
+</div>
+<span class="mt-2 text-xs font-semibold uppercase tracking-wider text-primary">Hosting</span>
+</div>
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-12 h-12 rounded-full bg-primary text-background-dark flex items-center justify-center font-bold ring-4 ring-background-dark shadow-[0_0_20px_rgba(164,214,205,0.6)]">
+                        3
+                    </div>
+<span class="mt-2 text-xs font-bold uppercase tracking-widest text-primary">Configuration</span>
+</div>
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-10 h-10 rounded-full bg-neutral-charcoal border-2 border-primary/20 text-primary/40 flex items-center justify-center font-bold">
+                        4
+                    </div>
+<span class="mt-2 text-xs font-semibold uppercase tracking-wider opacity-40">Themes</span>
+</div>
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-10 h-10 rounded-full bg-neutral-charcoal border-2 border-primary/20 text-primary/40 flex items-center justify-center font-bold">
+                        5
+                    </div>
+<span class="mt-2 text-xs font-semibold uppercase tracking-wider opacity-40">Launch</span>
+</div>
+</div>
+</div>
+<!-- Main Form Container -->
+<div class="w-full max-w-4xl bg-neutral-charcoal rounded-xl border border-primary/10 shadow-2xl overflow-hidden">
+<div class="p-8 border-b border-primary/10">
+<div class="flex items-center justify-between">
+<div>
+<h1 class="text-2xl font-extrabold text-white">Blog Configuration</h1>
+<p class="text-accent-cream/60 mt-1">Configuring settings for: <span class="text-primary font-mono bg-primary/10 px-2 py-0.5 rounded">myblog1.com</span></p>
+</div>
+<div class="text-right">
+<span class="text-xs font-medium uppercase tracking-tighter opacity-50 block">Step 3 of 5</span>
+<span class="text-sm font-bold text-primary">60% Complete</span>
+</div>
+</div>
+</div>
+<form class="p-8 space-y-10 custom-scrollbar max-h-[60vh] overflow-y-auto">
+<!-- Section 1: Website Identity -->
+<section>
+<div class="flex items-center gap-3 mb-6">
+<span class="material-icons-outlined text-primary">fingerprint</span>
+<h2 class="text-lg font-bold text-white tracking-tight">Website Identity</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-sm font-semibold opacity-80" for="site-title">Site Title</label>
+<input class="w-full bg-background-dark border border-primary/20 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all placeholder:opacity-30" id="site-title" placeholder="e.g. The Green Tech Daily" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-semibold opacity-80" for="niche">Primary Niche</label>
+<select class="w-full bg-background-dark border border-primary/20 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all appearance-none" id="niche">
+<option>Select a niche...</option>
+<option value="tech">Technology &amp; Software</option>
+<option value="health">Health &amp; Wellness</option>
+<option value="finance">Personal Finance</option>
+<option value="home">Home &amp; Gardening</option>
+</select>
+</div>
+<div class="space-y-2 md:col-span-2">
+<label class="text-sm font-semibold opacity-80" for="tagline">Tagline</label>
+<input class="w-full bg-background-dark border border-primary/20 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all placeholder:opacity-30" id="tagline" placeholder="A catchy meta-description for your brand" type="text"/>
+</div>
+</div>
+</section>
+<hr class="border-primary/5"/>
+<!-- Section 2: Content Strategy -->
+<section>
+<div class="flex items-center gap-3 mb-6">
+<span class="material-icons-outlined text-primary">article</span>
+<h2 class="text-lg font-bold text-white tracking-tight">Content Strategy</h2>
+</div>
+<div class="space-y-8">
+<div>
+<label class="text-sm font-semibold opacity-80 block mb-4">Topic Focus (Multi-select)</label>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<label class="flex items-center gap-3 p-3 bg-background-dark/50 border border-primary/10 rounded-lg cursor-pointer hover:bg-primary/5 transition-colors group">
+<input checked="" class="form-checkbox rounded text-primary border-primary/20 focus:ring-primary focus:ring-offset-background-dark" type="checkbox"/>
+<span class="text-sm">Industry News</span>
+</label>
+<label class="flex items-center gap-3 p-3 bg-background-dark/50 border border-primary/10 rounded-lg cursor-pointer hover:bg-primary/5 transition-colors group">
+<input class="form-checkbox rounded text-primary border-primary/20 focus:ring-primary focus:ring-offset-background-dark" type="checkbox"/>
+<span class="text-sm">How-to Guides</span>
+</label>
+<label class="flex items-center gap-3 p-3 bg-background-dark/50 border border-primary/10 rounded-lg cursor-pointer hover:bg-primary/5 transition-colors group">
+<input checked="" class="form-checkbox rounded text-primary border-primary/20 focus:ring-primary focus:ring-offset-background-dark" type="checkbox"/>
+<span class="text-sm">Case Studies</span>
+</label>
+<label class="flex items-center gap-3 p-3 bg-background-dark/50 border border-primary/10 rounded-lg cursor-pointer hover:bg-primary/5 transition-colors group">
+<input class="form-checkbox rounded text-primary border-primary/20 focus:ring-primary focus:ring-offset-background-dark" type="checkbox"/>
+<span class="text-sm">Reviews</span>
+</label>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="space-y-4">
+<label class="text-sm font-semibold opacity-80 block">Writing Style</label>
+<div class="flex flex-col gap-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="form-radio text-primary border-primary/20 focus:ring-primary focus:ring-offset-background-dark" name="style" type="radio"/>
+<span class="text-sm group-hover:text-primary transition-colors">Authoritative &amp; Academic</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="form-radio text-primary border-primary/20 focus:ring-primary focus:ring-offset-background-dark" name="style" type="radio"/>
+<span class="text-sm group-hover:text-primary transition-colors">Conversational &amp; Casual</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="form-radio text-primary border-primary/20 focus:ring-primary focus:ring-offset-background-dark" name="style" type="radio"/>
+<span class="text-sm group-hover:text-primary transition-colors">Direct &amp; Bulleted</span>
+</label>
+</div>
+</div>
+<div class="space-y-4">
+<label class="text-sm font-semibold opacity-80 block">Average Article Length</label>
+<input class="w-full accent-primary bg-background-dark rounded-lg appearance-none h-2" max="3000" min="300" step="100" type="range" value="1200"/>
+<div class="flex justify-between text-[10px] font-bold opacity-50 uppercase tracking-widest">
+<span>300 words</span>
+<span class="text-primary font-extrabold text-sm">1,200 Words</span>
+<span>3,000 words</span>
+</div>
+<p class="text-[11px] opacity-40 leading-relaxed italic">Longer content typically yields better SEO results for this niche.</p>
+</div>
+</div>
+</div>
+</section>
+<hr class="border-primary/5"/>
+<!-- Section 3: SEO Settings -->
+<section>
+<div class="flex items-center gap-3 mb-6">
+<span class="material-icons-outlined text-primary">troubleshoot</span>
+<h2 class="text-lg font-bold text-white tracking-tight">SEO Settings</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
+<div class="flex items-center justify-between p-4 bg-background-dark/30 rounded-lg border border-primary/5">
+<div>
+<p class="text-sm font-bold text-white">Search Engine Visibility</p>
+<p class="text-[11px] opacity-60">Allow bots to index this site</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-neutral-charcoal peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-4 bg-background-dark/30 rounded-lg border border-primary/5">
+<div>
+<p class="text-sm font-bold text-white">XML Sitemap</p>
+<p class="text-[11px] opacity-60">Auto-generate sitemap.xml</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-neutral-charcoal peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-4 bg-background-dark/30 rounded-lg border border-primary/5">
+<div>
+<p class="text-sm font-bold text-white">Robots.txt Optimization</p>
+<p class="text-[11px] opacity-60">Apply custom SEO rules</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-neutral-charcoal peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-4 bg-background-dark/30 rounded-lg border border-primary/5">
+<div>
+<p class="text-sm font-bold text-white">Slug Cleanup</p>
+<p class="text-[11px] opacity-60">Strip stop words from URLs</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-neutral-charcoal peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</section>
+</form>
+<!-- Footer / Navigation -->
+<div class="p-8 bg-background-dark/50 border-t border-primary/10 flex items-center justify-between">
+<button class="flex items-center gap-2 text-primary font-bold px-6 py-3 rounded-lg hover:bg-primary/10 transition-colors border border-primary/20" type="button">
+<span class="material-icons-outlined text-sm">arrow_back</span>
+                    Previous
+                </button>
+<div class="flex items-center gap-4">
+<button class="text-accent-cream/40 font-semibold px-4 py-2 hover:text-accent-cream transition-colors" type="button">
+                        Save Draft
+                    </button>
+<button class="flex items-center gap-2 bg-primary text-background-dark font-extrabold px-8 py-3 rounded-lg hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-primary/20" type="submit">
+                        Save &amp; Continue
+                        <span class="material-icons-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<div class="mt-8 flex gap-4">
+<div class="flex items-center gap-2 text-[11px] opacity-40 font-medium">
+<span class="material-icons-outlined text-xs">shield</span>
+                SSL Protection Active
+            </div>
+<div class="flex items-center gap-2 text-[11px] opacity-40 font-medium">
+<span class="material-icons-outlined text-xs">auto_fix_high</span>
+                Auto-config enabled
+            </div>
+</div>
+</main>
+<!-- Footer Meta -->
+<footer class="mt-auto py-6 px-6 border-t border-primary/5 bg-background-dark">
+<div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-xs opacity-50">
+<p>© 2024 SEOCloud Infrastructure. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Documentation</a>
+<a class="hover:text-primary transition-colors" href="#">System Status</a>
+</div>
+</div>
+</footer>
+</body></html>

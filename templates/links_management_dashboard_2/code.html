@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SEOCloud | Links Management Dashboard v2</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "dark-charcoal": "#1A1A1A",
+                        "teal-primary": "#39AEA9",
+                        "mint-green": "#A2D5AB",
+                        "soft-cream": "#E5EFC1",
+                        "card-glass": "rgba(255, 255, 255, 0.03)",
+                        "border-glass": "rgba(255, 255, 255, 0.08)",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: #1A1A1A;
+            color: #E5EFC1;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(25, 25, 25, 0.5);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #39AEA9;
+            border-radius: 10px;
+        }
+        .chart-gradient-teal {
+            background: linear-gradient(180deg, #39AEA9 0%, rgba(57, 174, 169, 0.1) 100%);
+        }
+        .chart-gradient-mint {
+            background: linear-gradient(180deg, #A2D5AB 0%, rgba(162, 213, 171, 0.1) 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen font-display antialiased">
+<aside class="fixed left-0 top-0 h-full w-20 bg-[#121212] border-r border-white/5 flex flex-col items-center py-8 z-50">
+<div class="mb-12">
+<div class="w-12 h-12 bg-teal-primary rounded-xl flex items-center justify-center shadow-lg shadow-teal-primary/20">
+<span class="material-icons text-dark-charcoal text-3xl">turtle</span>
+</div>
+</div>
+<nav class="flex flex-col gap-10 flex-1">
+<a class="text-white/40 hover:text-teal-primary transition-colors" href="#"><span class="material-symbols-outlined text-2xl">grid_view</span></a>
+<a class="text-teal-primary transition-colors" href="#"><span class="material-symbols-outlined text-2xl">link</span></a>
+<a class="text-white/40 hover:text-teal-primary transition-colors" href="#"><span class="material-symbols-outlined text-2xl">dns</span></a>
+<a class="text-white/40 hover:text-teal-primary transition-colors" href="#"><span class="material-symbols-outlined text-2xl">bar_chart</span></a>
+<a class="text-white/40 hover:text-teal-primary transition-colors" href="#"><span class="material-symbols-outlined text-2xl">settings</span></a>
+</nav>
+<div class="mt-auto">
+<div class="w-10 h-10 rounded-full overflow-hidden ring-2 ring-teal-primary/30">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpoTaBOW7xjbyY2FLgQjTH-d57nLMxfdC5AmFDy-QAh9MHFAVItKwPGimR8P-7avFSaNqHyCzfUC53icg6oy-q-xlEsjoUQ_hiL2Hb2S1P15PnYquk0daJHdRa4gZA4Q8WgTkWzC2UsyEJdrjVyhlE5PEqfGZZm8Mhaj99qAbd_dO65dGLkPY52UwwhslNHHpSfCL3xsXR-Tzcx0bbIJdtAGHxAwcgREC9EeDQDHCf2gDuD3rRY0C5JkeLszFilV0eQTuCcRKlVI8"/>
+</div>
+</div>
+</aside>
+<main class="pl-20 min-h-screen">
+<header class="px-10 py-8 flex items-center justify-between border-b border-white/5">
+<div>
+<h1 class="text-3xl font-extrabold tracking-tight text-soft-cream">Links Management <span class="text-teal-primary font-light">Dashboard</span></h1>
+<p class="text-white/40 text-sm mt-1">Portfolio link architecture and performance monitoring</p>
+</div>
+<div class="flex items-center gap-8">
+<div class="bg-teal-primary/5 border border-teal-primary/20 px-4 py-2 rounded-lg flex items-center gap-3">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-mint-green opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-mint-green"></span>
+</span>
+<span class="text-xs font-bold uppercase tracking-widest text-mint-green">Natural Distribution: Healthy</span>
+</div>
+<div class="flex items-center gap-1 bg-white/5 p-1 rounded-lg border border-white/10">
+<button class="px-4 py-1.5 text-[10px] font-black rounded bg-teal-primary text-dark-charcoal uppercase">Real-Time</button>
+<button class="px-4 py-1.5 text-[10px] font-black text-white/40 uppercase hover:text-white/60">Historical</button>
+</div>
+</div>
+</header>
+<section class="p-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
+<div class="lg:col-span-4 glass-card p-8 rounded-2xl">
+<div class="flex items-center justify-between mb-8">
+<h3 class="text-xs font-black uppercase tracking-[0.2em] text-teal-primary">Anchor Distribution</h3>
+<span class="material-symbols-outlined text-white/20 text-xl">pie_chart</span>
+</div>
+<div class="relative flex justify-center py-6">
+<svg class="w-52 h-52 transform -rotate-90" viewBox="0 0 100 100">
+<circle class="text-white/5" cx="50" cy="50" fill="transparent" r="42" stroke="currentColor" stroke-width="10"></circle>
+<circle class="text-teal-primary" cx="50" cy="50" fill="transparent" r="42" stroke="currentColor" stroke-dasharray="263.8" stroke-dashoffset="145" stroke-width="10"></circle>
+<circle class="text-mint-green" cx="50" cy="50" fill="transparent" r="42" stroke="currentColor" stroke-dasharray="263.8" stroke-dashoffset="200" stroke-width="10" transform="rotate(162 50 50)"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-4xl font-black text-soft-cream">1,284</span>
+<span class="text-[10px] uppercase font-bold tracking-widest text-white/30">Active Links</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-y-4 gap-x-6 mt-10 border-t border-white/5 pt-8">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-teal-primary"></div>
+<div>
+<p class="text-[10px] uppercase font-black text-white/30">Branded</p>
+<p class="text-sm font-bold text-soft-cream">45%</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-mint-green"></div>
+<div>
+<p class="text-[10px] uppercase font-black text-white/30">Partial</p>
+<p class="text-sm font-bold text-soft-cream">28%</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-white/20"></div>
+<div>
+<p class="text-[10px] uppercase font-black text-white/30">Exact</p>
+<p class="text-sm font-bold text-soft-cream">15%</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-white/10"></div>
+<div>
+<p class="text-[10px] uppercase font-black text-white/30">Generic</p>
+<p class="text-sm font-bold text-soft-cream">12%</p>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-8 glass-card p-8 rounded-2xl flex flex-col">
+<div class="flex items-center justify-between mb-10">
+<div>
+<h3 class="text-xs font-black uppercase tracking-[0.2em] text-teal-primary">Link Velocity Analysis</h3>
+<p class="text-[10px] text-white/40 mt-1 uppercase tracking-widest">Growth metrics over 6 months</p>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-teal-primary"></span>
+<span class="text-[10px] font-bold text-white/40 uppercase">New Links</span>
+</div>
+<div class="flex items-center gap-2 bg-mint-green/10 border border-mint-green/20 px-3 py-1 rounded text-mint-green">
+<span class="material-symbols-outlined text-sm font-bold">trending_up</span>
+<span class="text-[10px] font-black uppercase">+12.5%</span>
+</div>
+</div>
+</div>
+<div class="flex-1 flex items-end justify-between gap-6 px-4">
+<div class="flex-1 flex flex-col items-center gap-3 group">
+<div class="w-full bg-teal-primary/10 rounded-t-lg relative transition-all duration-300 group-hover:bg-teal-primary/30" style="height: 120px;">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-teal-primary text-dark-charcoal text-[10px] font-black px-2 py-1 rounded shadow-xl">142</div>
+</div>
+<span class="text-[10px] font-black text-white/20 uppercase tracking-tighter">Jan</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-3 group">
+<div class="w-full bg-teal-primary/20 rounded-t-lg relative transition-all duration-300 group-hover:bg-teal-primary/40" style="height: 90px;">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-teal-primary text-dark-charcoal text-[10px] font-black px-2 py-1 rounded shadow-xl">110</div>
+</div>
+<span class="text-[10px] font-black text-white/20 uppercase tracking-tighter">Feb</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-3 group">
+<div class="w-full bg-teal-primary/15 rounded-t-lg relative transition-all duration-300 group-hover:bg-teal-primary/35" style="height: 150px;">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-teal-primary text-dark-charcoal text-[10px] font-black px-2 py-1 rounded shadow-xl">188</div>
+</div>
+<span class="text-[10px] font-black text-white/20 uppercase tracking-tighter">Mar</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-3 group">
+<div class="w-full bg-mint-green/40 rounded-t-lg relative transition-all duration-300 group-hover:bg-mint-green/60" style="height: 170px;">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-mint-green text-dark-charcoal text-[10px] font-black px-2 py-1 rounded shadow-xl">212</div>
+</div>
+<span class="text-[10px] font-black text-white/20 uppercase tracking-tighter">Apr</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-3 group">
+<div class="w-full bg-teal-primary/20 rounded-t-lg relative transition-all duration-300 group-hover:bg-teal-primary/40" style="height: 105px;">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-teal-primary text-dark-charcoal text-[10px] font-black px-2 py-1 rounded shadow-xl">130</div>
+</div>
+<span class="text-[10px] font-black text-white/20 uppercase tracking-tighter">May</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-3 group">
+<div class="w-full bg-teal-primary rounded-t-lg relative transition-all duration-300 hover:brightness-110 shadow-lg shadow-teal-primary/20" style="height: 200px;">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-teal-primary text-dark-charcoal text-[10px] font-black px-2 py-1 rounded shadow-xl">245</div>
+</div>
+<span class="text-[10px] font-black text-teal-primary uppercase tracking-tighter">Jun</span>
+</div>
+</div>
+</div>
+</section>
+<section class="p-10 pt-0">
+<div class="glass-card rounded-2xl overflow-hidden">
+<div class="px-8 py-6 border-b border-white/5 flex items-center justify-between bg-white/[0.01]">
+<div>
+<h3 class="text-xs font-black uppercase tracking-[0.2em] text-teal-primary">Link Inventory</h3>
+<p class="text-[10px] text-white/30 mt-1 uppercase">Displaying verified live connections</p>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-white/20 group-focus-within:text-teal-primary transition-colors text-lg">search</span>
+<input class="pl-10 pr-4 py-2 bg-white/5 border border-white/10 rounded-xl text-xs focus:ring-1 focus:ring-teal-primary focus:border-teal-primary w-72 text-soft-cream placeholder:text-white/20" placeholder="Search targets, anchors or blogs..." type="text"/>
+</div>
+<button class="flex items-center gap-2 text-white/40 hover:text-teal-primary transition-colors">
+<span class="material-symbols-outlined text-lg">tune</span>
+<span class="text-[10px] font-black uppercase tracking-widest">Filter</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-white/5 bg-white/[0.01]">
+<th class="px-8 py-5 text-[10px] font-black text-white/30 uppercase tracking-[0.15em]">Source Blog</th>
+<th class="px-8 py-5 text-[10px] font-black text-white/30 uppercase tracking-[0.15em]">Target URL</th>
+<th class="px-8 py-5 text-[10px] font-black text-white/30 uppercase tracking-[0.15em]">Anchor Text</th>
+<th class="px-8 py-5 text-[10px] font-black text-white/30 uppercase tracking-[0.15em] text-center">Position</th>
+<th class="px-8 py-5 text-[10px] font-black text-white/30 uppercase tracking-[0.15em] text-center">Clicks</th>
+<th class="px-8 py-5 text-[10px] font-black text-white/30 uppercase tracking-[0.15em] text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/5">
+<tr class="hover:bg-white/[0.02] transition-colors group">
+<td class="px-8 py-6">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-soft-cream group-hover:text-teal-primary transition-colors">TechPulse Daily</span>
+<span class="text-[10px] text-white/40 font-mono">techpulse.pbn</span>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="text-[11px] text-white/60 truncate block max-w-xs font-medium italic underline decoration-teal-primary/30 underline-offset-4">seocloud.io/services/pbn-hosting</span>
+</td>
+<td class="px-8 py-6">
+<span class="bg-teal-primary/10 border border-teal-primary/20 text-teal-primary px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider">Premium SEO Hosting</span>
+</td>
+<td class="px-8 py-6 text-center">
+<span class="text-[11px] font-bold text-white/50 bg-white/5 px-3 py-1 rounded">Paragraph 2</span>
+</td>
+<td class="px-8 py-6 text-center">
+<div class="flex items-center justify-center gap-2">
+<span class="text-sm font-black text-soft-cream">482</span>
+<span class="material-symbols-outlined text-sm text-mint-green">trending_up</span>
+</div>
+</td>
+<td class="px-8 py-6 text-right">
+<button class="text-white/20 hover:text-soft-cream transition-colors"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-white/[0.02] transition-colors group">
+<td class="px-8 py-6">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-soft-cream group-hover:text-teal-primary transition-colors">Marketing Edge</span>
+<span class="text-[10px] text-white/40 font-mono">marketing-edge.pbn</span>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="text-[11px] text-white/60 truncate block max-w-xs font-medium italic underline decoration-teal-primary/30 underline-offset-4">seocloud.io/blog/link-building</span>
+</td>
+<td class="px-8 py-6">
+<span class="bg-mint-green/10 border border-mint-green/20 text-mint-green px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider">SEO Strategy 2024</span>
+</td>
+<td class="px-8 py-6 text-center">
+<span class="text-[11px] font-bold text-white/50 bg-white/5 px-3 py-1 rounded">Paragraph 4</span>
+</td>
+<td class="px-8 py-6 text-center">
+<div class="flex items-center justify-center gap-2">
+<span class="text-sm font-black text-soft-cream">215</span>
+<span class="material-symbols-outlined text-sm text-white/20">horizontal_rule</span>
+</div>
+</td>
+<td class="px-8 py-6 text-right">
+<button class="text-white/20 hover:text-soft-cream transition-colors"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-white/[0.02] transition-colors group">
+<td class="px-8 py-6">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-soft-cream group-hover:text-teal-primary transition-colors">WebDev Insider</span>
+<span class="text-[10px] text-white/40 font-mono">insider-web.pbn</span>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="text-[11px] text-white/60 truncate block max-w-xs font-medium italic underline decoration-teal-primary/30 underline-offset-4">seocloud.io/tools/pbn-manager</span>
+</td>
+<td class="px-8 py-6">
+<span class="bg-white/5 border border-white/10 text-white/50 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider">Link Management Tool</span>
+</td>
+<td class="px-8 py-6 text-center">
+<span class="text-[11px] font-bold text-white/50 bg-white/5 px-3 py-1 rounded">Paragraph 1</span>
+</td>
+<td class="px-8 py-6 text-center">
+<div class="flex items-center justify-center gap-2">
+<span class="text-sm font-black text-soft-cream">94</span>
+<span class="material-symbols-outlined text-sm text-red-400">trending_down</span>
+</div>
+</td>
+<td class="px-8 py-6 text-right">
+<button class="text-white/20 hover:text-soft-cream transition-colors"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<tr class="hover:bg-white/[0.02] transition-colors group">
+<td class="px-8 py-6">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-soft-cream group-hover:text-teal-primary transition-colors">Digital Growth Hub</span>
+<span class="text-[10px] text-white/40 font-mono">d-growth-hub.pbn</span>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="text-[11px] text-white/60 truncate block max-w-xs font-medium italic underline decoration-teal-primary/30 underline-offset-4">seocloud.io</span>
+</td>
+<td class="px-8 py-6">
+<span class="bg-teal-primary/10 border border-teal-primary/20 text-teal-primary px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider">SEOCloud</span>
+</td>
+<td class="px-8 py-6 text-center">
+<span class="text-[11px] font-bold text-white/50 bg-white/5 px-3 py-1 rounded">Sidebar</span>
+</td>
+<td class="px-8 py-6 text-center">
+<div class="flex items-center justify-center gap-2">
+<span class="text-sm font-black text-soft-cream">1,503</span>
+<span class="material-symbols-outlined text-sm text-mint-green">trending_up</span>
+</div>
+</td>
+<td class="px-8 py-6 text-right">
+<button class="text-white/20 hover:text-soft-cream transition-colors"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-8 py-6 border-t border-white/5 flex items-center justify-between bg-white/[0.01]">
+<p class="text-[10px] text-white/30 font-bold uppercase tracking-widest">Showing 4 of 1,284 entries</p>
+<div class="flex gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-white/10 text-white/40 hover:border-teal-primary hover:text-teal-primary transition-all"><span class="material-symbols-outlined text-base">chevron_left</span></button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-teal-primary bg-teal-primary/10 text-teal-primary font-black text-[10px]">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-white/10 text-white/40 hover:border-teal-primary hover:text-teal-primary transition-all text-[10px] font-black">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-white/10 text-white/40 hover:border-teal-primary hover:text-teal-primary transition-all text-[10px] font-black">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-white/10 text-white/40 hover:border-teal-primary hover:text-teal-primary transition-all"><span class="material-symbols-outlined text-base">chevron_right</span></button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<button class="fixed bottom-10 right-10 flex items-center gap-3 bg-mint-green hover:bg-teal-primary text-dark-charcoal px-8 py-5 rounded-full shadow-[0_20px_50px_rgba(162,213,171,0.25)] transition-all hover:scale-105 group active:scale-95 z-50">
+<span class="material-symbols-outlined font-black">add_link</span>
+<span class="font-black uppercase tracking-[0.15em] text-xs">Register Link</span>
+</button>
+
+</body></html>

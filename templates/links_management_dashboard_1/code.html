@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SEOCloud | Links Management Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#38ada7",
+                        "accent-mint": "#A2D5AB",
+                        "text-cream": "#E5EFC1",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#141e1e",
+                        "card-dark": "#1c2a2a",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(56, 173, 167, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(56, 173, 167, 0.2);
+            border-radius: 10px;
+        }
+        .radial-progress {
+            transform: rotate(-90deg);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-text-cream min-h-screen font-display">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full w-20 bg-white dark:bg-card-dark border-r border-primary/10 flex flex-col items-center py-8 z-50">
+<div class="mb-10">
+<div class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center">
+<span class="material-icons text-white text-3xl">turtle</span>
+</div>
+</div>
+<nav class="flex flex-col gap-8 flex-1">
+<a class="text-primary hover:bg-primary/10 p-3 rounded-lg transition-colors" href="#"><span class="material-icons">dashboard</span></a>
+<a class="text-slate-400 hover:text-primary p-3 rounded-lg transition-colors" href="#"><span class="material-icons">link</span></a>
+<a class="text-slate-400 hover:text-primary p-3 rounded-lg transition-colors" href="#"><span class="material-icons">dns</span></a>
+<a class="text-slate-400 hover:text-primary p-3 rounded-lg transition-colors" href="#"><span class="material-icons">analytics</span></a>
+<a class="text-slate-400 hover:text-primary p-3 rounded-lg transition-colors" href="#"><span class="material-icons">settings</span></a>
+</nav>
+<div class="mt-auto">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/30">
+<img class="w-full h-full object-cover" data-alt="User profile avatar portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpoTaBOW7xjbyY2FLgQjTH-d57nLMxfdC5AmFDy-QAh9MHFAVItKwPGimR8P-7avFSaNqHyCzfUC53icg6oy-q-xlEsjoUQ_hiL2Hb2S1P15PnYquk0daJHdRa4gZA4Q8WgTkWzC2UsyEJdrjVyhlE5PEqfGZZm8Mhaj99qAbd_dO65dGLkPY52UwwhslNHHpSfCL3xsXR-Tzcx0bbIJdtAGHxAwcgREC9EeDQDHCf2gDuD3rRY0C5JkeLszFilV0eQTuCcRKlVI8"/>
+</div>
+</div>
+</aside>
+<main class="pl-20 min-h-screen">
+<!-- Header -->
+<header class="p-8 flex items-center justify-between border-b border-primary/5">
+<div>
+<h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-text-cream">Links Management</h1>
+<p class="text-slate-500 dark:text-primary/60 text-sm">Analyze and manage your PBN link portfolio</p>
+</div>
+<div class="flex items-center gap-6">
+<div class="bg-primary/10 border border-primary/20 px-4 py-2 rounded-lg flex items-center gap-3">
+<span class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+</span>
+<span class="text-sm font-semibold text-emerald-500">Natural Distribution: Healthy</span>
+</div>
+<div class="flex items-center gap-2 bg-white dark:bg-card-dark p-1 rounded-lg border border-primary/10">
+<button class="px-4 py-1.5 text-xs font-bold rounded bg-primary text-white">LIVE DATA</button>
+<button class="px-4 py-1.5 text-xs font-bold text-slate-400">HISTORICAL</button>
+</div>
+</div>
+</header>
+<!-- Top Section: Analysis -->
+<section class="p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Radial Distribution -->
+<div class="lg:col-span-4 bg-white dark:bg-card-dark p-6 rounded-xl border border-primary/5 shadow-sm">
+<h3 class="text-sm font-bold uppercase tracking-wider text-primary mb-6">Anchor Text Distribution</h3>
+<div class="relative flex justify-center py-4">
+<svg class="w-48 h-48" viewbox="0 0 100 100">
+<circle class="text-slate-100 dark:text-slate-800" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary radial-progress" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="62.8" stroke-width="8"></circle>
+<circle class="text-accent-mint radial-progress opacity-60" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="180" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-3xl font-extrabold text-slate-900 dark:text-text-cream">1,284</span>
+<span class="text-[10px] uppercase font-bold text-slate-400">Total Links</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-6">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="text-xs font-medium text-slate-500 dark:text-text-cream/70">Branded (45%)</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-accent-mint"></div>
+<span class="text-xs font-medium text-slate-500 dark:text-text-cream/70">Partial (28%)</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary/40"></div>
+<span class="text-xs font-medium text-slate-500 dark:text-text-cream/70">Exact (15%)</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-slate-300 dark:bg-slate-700"></div>
+<span class="text-xs font-medium text-slate-500 dark:text-text-cream/70">Generic (12%)</span>
+</div>
+</div>
+</div>
+<!-- Bar Performance Chart -->
+<div class="lg:col-span-8 bg-white dark:bg-card-dark p-6 rounded-xl border border-primary/5 shadow-sm">
+<div class="flex items-center justify-between mb-8">
+<h3 class="text-sm font-bold uppercase tracking-wider text-primary">Monthly Link Velocity</h3>
+<div class="flex gap-2">
+<span class="flex items-center gap-1 text-xs text-emerald-500"><span class="material-icons text-xs">trending_up</span> +12% vs last month</span>
+</div>
+</div>
+<div class="flex items-end justify-between h-48 gap-4 px-2">
+<div class="flex-1 bg-primary/10 rounded-t-lg relative group transition-all hover:bg-primary/20" style="height: 60%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-primary text-white text-[10px] px-2 py-1 rounded">142</div>
+</div>
+<div class="flex-1 bg-primary/20 rounded-t-lg relative group transition-all hover:bg-primary/30" style="height: 45%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-primary text-white text-[10px] px-2 py-1 rounded">110</div>
+</div>
+<div class="flex-1 bg-primary/10 rounded-t-lg relative group transition-all hover:bg-primary/20" style="height: 75%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-primary text-white text-[10px] px-2 py-1 rounded">188</div>
+</div>
+<div class="flex-1 bg-primary/40 rounded-t-lg relative group transition-all hover:bg-primary/50" style="height: 85%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-primary text-white text-[10px] px-2 py-1 rounded">212</div>
+</div>
+<div class="flex-1 bg-primary/20 rounded-t-lg relative group transition-all hover:bg-primary/30" style="height: 55%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-primary text-white text-[10px] px-2 py-1 rounded">130</div>
+</div>
+<div class="flex-1 bg-primary rounded-t-lg relative group transition-all hover:brightness-110" style="height: 100%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-primary text-white text-[10px] px-2 py-1 rounded">245</div>
+</div>
+</div>
+<div class="flex justify-between mt-4 px-2 text-[10px] font-bold text-slate-400 uppercase tracking-tighter">
+<span>JAN</span><span>FEB</span><span>MAR</span><span>APR</span><span>MAY</span><span>JUN</span>
+</div>
+</div>
+</section>
+<!-- Bottom Section: Active Links Table -->
+<section class="p-8">
+<div class="bg-white dark:bg-card-dark rounded-xl border border-primary/5 overflow-hidden shadow-sm">
+<div class="p-6 border-b border-primary/5 flex items-center justify-between">
+<h3 class="text-sm font-bold uppercase tracking-wider text-primary">Active Links Inventory</h3>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-icons absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+<input class="pl-10 pr-4 py-2 bg-background-light dark:bg-background-dark border-none rounded-lg text-xs focus:ring-1 focus:ring-primary w-64 text-slate-400" placeholder="Filter links..." type="text"/>
+</div>
+<button class="flex items-center gap-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-icons text-sm">filter_list</span>
+<span class="text-xs font-bold uppercase">Sort</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead class="bg-primary/5">
+<tr>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-primary/70 uppercase">From Blog</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-primary/70 uppercase">Target URL</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-primary/70 uppercase">Anchor Text</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-primary/70 uppercase text-center">Position</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-primary/70 uppercase text-center">Clicks</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-primary/70 uppercase text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-primary/5">
+<!-- Table Row 1 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-slate-900 dark:text-text-cream">TechPulse Daily</span>
+<span class="text-[10px] text-slate-400">techpulse.pbn</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs text-primary/80 truncate block max-w-xs">seocloud.io/services/pbn-hosting</span>
+</td>
+<td class="px-6 py-4">
+<span class="bg-primary/10 text-primary px-2 py-1 rounded text-xs font-medium">Premium SEO Hosting</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-xs font-medium text-slate-500 dark:text-text-cream/80">Paragraph 2</span>
+</td>
+<td class="px-6 py-4 text-center">
+<div class="flex items-center justify-center gap-2">
+<span class="text-sm font-bold text-slate-900 dark:text-text-cream">482</span>
+<span class="material-icons text-[14px] text-emerald-500">trending_up</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors"><span class="material-icons text-xl">more_horiz</span></button>
+</td>
+</tr>
+<!-- Table Row 2 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-slate-900 dark:text-text-cream">Marketing Edge</span>
+<span class="text-[10px] text-slate-400">marketing-edge.pbn</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs text-primary/80 truncate block max-w-xs">seocloud.io/blog/link-building</span>
+</td>
+<td class="px-6 py-4">
+<span class="bg-primary/10 text-primary px-2 py-1 rounded text-xs font-medium">SEO Strategy 2024</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-xs font-medium text-slate-500 dark:text-text-cream/80">Paragraph 4</span>
+</td>
+<td class="px-6 py-4 text-center">
+<div class="flex items-center justify-center gap-2">
+<span class="text-sm font-bold text-slate-900 dark:text-text-cream">215</span>
+<span class="material-icons text-[14px] text-slate-400">remove</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors"><span class="material-icons text-xl">more_horiz</span></button>
+</td>
+</tr>
+<!-- Table Row 3 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-slate-900 dark:text-text-cream">WebDev Insider</span>
+<span class="text-[10px] text-slate-400">insider-web.pbn</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs text-primary/80 truncate block max-w-xs">seocloud.io/tools/pbn-manager</span>
+</td>
+<td class="px-6 py-4">
+<span class="bg-primary/10 text-primary px-2 py-1 rounded text-xs font-medium">Link Management Tool</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-xs font-medium text-slate-500 dark:text-text-cream/80">Paragraph 1</span>
+</td>
+<td class="px-6 py-4 text-center">
+<div class="flex items-center justify-center gap-2">
+<span class="text-sm font-bold text-slate-900 dark:text-text-cream">94</span>
+<span class="material-icons text-[14px] text-rose-500">trending_down</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors"><span class="material-icons text-xl">more_horiz</span></button>
+</td>
+</tr>
+<!-- Table Row 4 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-slate-900 dark:text-text-cream">Digital Growth</span>
+<span class="text-[10px] text-slate-400">d-growth-hub.pbn</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs text-primary/80 truncate block max-w-xs">seocloud.io</span>
+</td>
+<td class="px-6 py-4">
+<span class="bg-primary/10 text-primary px-2 py-1 rounded text-xs font-medium">SEOCloud</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-xs font-medium text-slate-500 dark:text-text-cream/80">Sidebar</span>
+</td>
+<td class="px-6 py-4 text-center">
+<div class="flex items-center justify-center gap-2">
+<span class="text-sm font-bold text-slate-900 dark:text-text-cream">1,503</span>
+<span class="material-icons text-[14px] text-emerald-500">trending_up</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors"><span class="material-icons text-xl">more_horiz</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-6 border-t border-primary/5 flex items-center justify-between">
+<p class="text-xs text-slate-400 font-medium">Showing 1 to 4 of 1,284 entries</p>
+<div class="flex gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-primary/10 text-slate-400 hover:border-primary hover:text-primary transition-all"><span class="material-icons text-sm">chevron_left</span></button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-primary/10 bg-primary text-white font-bold text-xs">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-primary/10 text-slate-400 hover:border-primary hover:text-primary transition-all text-xs font-bold">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-primary/10 text-slate-400 hover:border-primary hover:text-primary transition-all text-xs font-bold">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-primary/10 text-slate-400 hover:border-primary hover:text-primary transition-all"><span class="material-icons text-sm">chevron_right</span></button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-10 right-10 flex items-center gap-3 bg-accent-mint hover:brightness-110 text-background-dark px-6 py-4 rounded-full shadow-2xl shadow-accent-mint/20 transition-all hover:scale-105 group active:scale-95 z-50">
+<span class="material-icons">add_link</span>
+<span class="font-extrabold uppercase tracking-widest text-sm">Add New Link</span>
+</button>
+</body></html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Billing Management - SEOCloud</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#38ada7",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#141e1e",
+                        "turtle-cream": "#E5EFC1",
+                        "surface-dark": "#1c2a2a",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<!-- Navigation Bar -->
+<nav class="border-b border-primary/10 bg-white/50 dark:bg-background-dark/50 backdrop-blur-md sticky top-0 z-40">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between h-16 items-center">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+<span class="material-icons-round text-background-dark text-xl">shield</span>
+</div>
+<span class="text-xl font-extrabold tracking-tight text-primary">SEO<span class="text-turtle-cream">Cloud</span></span>
+</div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">PBN Manager</a>
+<a class="text-sm font-medium text-primary border-b-2 border-primary py-5" href="#">Settings</a>
+<div class="flex items-center gap-3 pl-4 border-l border-primary/20">
+<div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
+<span class="material-icons-round text-primary text-sm">person</span>
+</div>
+<span class="text-sm font-semibold">Alex Rivera</span>
+</div>
+</div>
+</div>
+</div>
+</nav>
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+<!-- Header -->
+<div class="mb-10">
+<h1 class="text-3xl font-extrabold text-white mb-2">Billing &amp; Subscriptions</h1>
+<p class="text-turtle-cream/70 max-w-2xl">Manage your PBN hosting subscription, view detailed payment history, and update your payment methods for uninterrupted service.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left Column: Summary & Payment -->
+<div class="lg:col-span-1 space-y-8">
+<!-- Subscription Card -->
+<div class="bg-surface-dark border border-primary/20 rounded-xl p-6 shadow-xl relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/10 rounded-full blur-3xl group-hover:bg-primary/20 transition-all"></div>
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="text-xs font-bold uppercase tracking-widest text-turtle-cream/50 mb-1 block">Current Plan</span>
+<h2 class="text-2xl font-bold text-white">Professional <span class="text-primary">- 50 IPs</span></h2>
+</div>
+<span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-bold border border-primary/30 flex items-center gap-1 shadow-[0_0_15px_rgba(56,173,167,0.2)]">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span> Active
+                        </span>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<div class="text-3xl font-black text-white">$149.00<span class="text-sm font-normal text-turtle-cream/60"> / month</span></div>
+<div class="text-right">
+<span class="text-xs text-turtle-cream/50 block">Next billing date</span>
+<span class="text-sm font-semibold text-white">Oct 24, 2023</span>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="space-y-1.5">
+<div class="flex justify-between text-[10px] uppercase font-bold tracking-tighter text-turtle-cream/40">
+<span>Cycle Progress</span>
+<span>18 Days Remaining</span>
+</div>
+<div class="w-full bg-background-dark h-2 rounded-full overflow-hidden p-0.5 border border-primary/10">
+<div class="bg-primary h-full rounded-full" style="width: 65%"></div>
+</div>
+</div>
+<button class="w-full mt-4 bg-primary hover:bg-primary/90 text-background-dark font-bold py-3 rounded-lg transition-all flex items-center justify-center gap-2">
+                            Upgrade Package
+                        </button>
+</div>
+</div>
+<!-- Payment Methods -->
+<div class="bg-surface-dark border border-primary/10 rounded-xl p-6 shadow-lg">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-bold text-white">Payment Methods</h3>
+<button class="text-xs font-bold text-primary hover:underline flex items-center gap-1">
+<span class="material-icons-round text-sm">add</span> Add New
+                        </button>
+</div>
+<div class="space-y-4">
+<!-- Card 1 -->
+<div class="bg-background-dark/50 border border-primary/20 p-4 rounded-lg flex items-center justify-between group hover:border-primary/40 transition-colors cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-12 h-8 bg-slate-800 rounded flex items-center justify-center p-1 overflow-hidden">
+<img alt="Visa" class="w-full h-auto opacity-80" data-alt="Visa card brand logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMqiSLv9gJQthqHMTDSuqzxdE8BMV2q7TjN8YGCKbRJCKR9wzuX-pk7AlL7p49G-p7Ru6xgMDbbKlF9cLZpt426LO7HkJ5ElVnX6dCRkZLjXdqHouVjLsFsgjl__vj4lRVcmXbreL4nmoVlgJHlZUmsiYbV349VT7I0NcqxUKugJz1q9K9pFQDrwFlvzWD1pHrdXPUq8PQL7ldGWAKNSCWQue5e4cr2CUWmAgNeUsO8QJ-pQt68fFKROu_Zy0CMWgTczGrIqvOYjY"/>
+</div>
+<div>
+<div class="text-sm font-bold text-white">•••• 4242</div>
+<div class="text-[10px] text-turtle-cream/50 uppercase font-medium">Expires 12/26</div>
+</div>
+</div>
+<span class="text-[10px] bg-primary/20 text-primary px-2 py-0.5 rounded font-bold uppercase">Default</span>
+</div>
+<!-- Card 2 -->
+<div class="bg-background-dark/50 border border-transparent p-4 rounded-lg flex items-center justify-between group hover:border-primary/20 transition-colors cursor-pointer opacity-60 hover:opacity-100">
+<div class="flex items-center gap-4">
+<div class="w-12 h-8 bg-slate-800 rounded flex items-center justify-center p-1 overflow-hidden">
+<img alt="Mastercard" class="w-full h-auto opacity-80" data-alt="Mastercard card brand logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmqim5_Yw63driTebsDSUoQOfHmNWpa0u0PmfR25xQAyyDlCSexitBmzXxiN87jjc4OOhQkozaP6oaX9-aN7fclklIXyP_Lt0dOa0ogOPiob887HqitgI4SPNRn14O_mTNSVr5e16XwBURGPPS3i1TeZdc6f1lMnzH-Ha4Lq0TE9WOG3QH3Qx8unBlSNGgO2ekI4YUrQ0Skp9MsjmQ7LXWIPDB2UaP8FTZM0f8hyTMiWlwYkfARoZ89i7ms1ld-VpAvp0uwUA0ECc"/>
+</div>
+<div>
+<div class="text-sm font-bold text-white">•••• 8831</div>
+<div class="text-[10px] text-turtle-cream/50 uppercase font-medium">Expires 08/25</div>
+</div>
+</div>
+<button class="text-[10px] text-turtle-cream/40 hover:text-primary uppercase font-bold transition-colors">Set Default</button>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-primary/5 flex items-center gap-4">
+<span class="material-icons-round text-primary/40">lock</span>
+<p class="text-[11px] text-turtle-cream/40 leading-relaxed">
+                            Your payment information is stored securely with 256-bit SSL encryption. We never store CVV codes on our servers.
+                        </p>
+</div>
+</div>
+</div>
+<!-- Right Column: Billing History -->
+<div class="lg:col-span-2">
+<div class="bg-surface-dark border border-primary/10 rounded-xl overflow-hidden shadow-lg h-full flex flex-col">
+<div class="p-6 border-b border-primary/10 flex items-center justify-between">
+<div>
+<h3 class="text-lg font-bold text-white">Billing History</h3>
+<p class="text-xs text-turtle-cream/50 mt-1">Access and download your previous monthly statements</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-background-dark border border-primary/20 rounded-lg text-xs font-bold text-turtle-cream hover:bg-primary/10 transition-colors">Filter</button>
+<button class="px-4 py-2 bg-background-dark border border-primary/20 rounded-lg text-xs font-bold text-turtle-cream hover:bg-primary/10 transition-colors">Export All</button>
+</div>
+</div>
+<div class="overflow-x-auto flex-grow">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-background-dark/40 border-b border-primary/10">
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-turtle-cream/40">Invoice ID</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-turtle-cream/40">Billing Date</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-turtle-cream/40">Amount</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-turtle-cream/40">Status</th>
+<th class="px-6 py-4 text-[11px] font-bold uppercase tracking-wider text-turtle-cream/40 text-right">Invoice</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-primary/5">
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-5 text-sm font-medium text-white">#INV-2023-009</td>
+<td class="px-6 py-5 text-sm text-turtle-cream/70">Sep 24, 2023</td>
+<td class="px-6 py-5 text-sm font-bold text-white">$149.00</td>
+<td class="px-6 py-5">
+<span class="px-2 py-1 rounded text-[10px] font-bold bg-primary/10 text-primary border border-primary/20">PAID</span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="text-primary hover:text-white transition-colors">
+<span class="material-icons-round text-xl">picture_as_pdf</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-5 text-sm font-medium text-white">#INV-2023-008</td>
+<td class="px-6 py-5 text-sm text-turtle-cream/70">Aug 24, 2023</td>
+<td class="px-6 py-5 text-sm font-bold text-white">$149.00</td>
+<td class="px-6 py-5">
+<span class="px-2 py-1 rounded text-[10px] font-bold bg-primary/10 text-primary border border-primary/20">PAID</span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="text-primary hover:text-white transition-colors">
+<span class="material-icons-round text-xl">picture_as_pdf</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-5 text-sm font-medium text-white">#INV-2023-007</td>
+<td class="px-6 py-5 text-sm text-turtle-cream/70">Jul 24, 2023</td>
+<td class="px-6 py-5 text-sm font-bold text-white">$149.00</td>
+<td class="px-6 py-5">
+<span class="px-2 py-1 rounded text-[10px] font-bold bg-primary/10 text-primary border border-primary/20">PAID</span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="text-primary hover:text-white transition-colors">
+<span class="material-icons-round text-xl">picture_as_pdf</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-5 text-sm font-medium text-white">#INV-2023-006</td>
+<td class="px-6 py-5 text-sm text-turtle-cream/70">Jun 24, 2023</td>
+<td class="px-6 py-5 text-sm font-bold text-white">$120.00</td>
+<td class="px-6 py-5">
+<span class="px-2 py-1 rounded text-[10px] font-bold bg-primary/10 text-primary border border-primary/20">PAID</span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="text-primary hover:text-white transition-colors">
+<span class="material-icons-round text-xl">picture_as_pdf</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-5 text-sm font-medium text-white">#INV-2023-005</td>
+<td class="px-6 py-5 text-sm text-turtle-cream/70">May 24, 2023</td>
+<td class="px-6 py-5 text-sm font-bold text-white">$120.00</td>
+<td class="px-6 py-5">
+<span class="px-2 py-1 rounded text-[10px] font-bold bg-red-500/10 text-red-400 border border-red-500/20">REFUNDED</span>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="text-primary hover:text-white transition-colors">
+<span class="material-icons-round text-xl">picture_as_pdf</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-6 border-t border-primary/10 flex items-center justify-between">
+<span class="text-xs text-turtle-cream/40">Showing 5 of 24 invoices</span>
+<div class="flex items-center gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-primary/10 text-turtle-cream hover:bg-primary/10 transition-colors">
+<span class="material-icons-round text-sm">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary text-background-dark font-bold text-xs">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-primary/10 text-turtle-cream hover:bg-primary/10 transition-colors text-xs font-bold">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-primary/10 text-turtle-cream hover:bg-primary/10 transition-colors text-xs font-bold">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-primary/10 text-turtle-cream hover:bg-primary/10 transition-colors">
+<span class="material-icons-round text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Modal Overlay (Mockup for Adding Card) -->
+<div class="fixed inset-0 bg-background-dark/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+<div class="bg-surface-dark border border-primary/30 w-full max-w-md rounded-xl shadow-2xl overflow-hidden">
+<div class="p-6 border-b border-primary/10 flex justify-between items-center">
+<h3 class="text-xl font-bold text-white">Add Payment Method</h3>
+<button class="text-turtle-cream/40 hover:text-white"><span class="material-icons-round">close</span></button>
+</div>
+<div class="p-8 space-y-6">
+<!-- Visual Card Preview -->
+<div class="w-full h-48 bg-gradient-to-br from-primary to-primary/60 rounded-xl p-6 relative overflow-hidden shadow-lg mb-8">
+<div class="absolute top-6 right-6 text-white/50 text-2xl font-bold italic tracking-tighter">VISA</div>
+<div class="mt-8">
+<div class="w-12 h-9 bg-yellow-400/80 rounded-md opacity-80 mb-6"></div>
+<div class="text-xl font-display font-medium text-white tracking-widest mb-4">•••• •••• •••• ••••</div>
+<div class="flex justify-between items-end">
+<div class="text-[10px] text-white/60 uppercase tracking-widest leading-none">Card Holder<br/><span class="text-sm font-bold text-white mt-1">YOUR NAME</span></div>
+<div class="text-[10px] text-white/60 uppercase tracking-widest leading-none">Expires<br/><span class="text-sm font-bold text-white mt-1">MM/YY</span></div>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<div class="space-y-1">
+<label class="text-xs font-bold text-turtle-cream/60 uppercase tracking-wider">Card Number</label>
+<div class="relative">
+<input class="w-full bg-background-dark border border-primary/20 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary/60" placeholder="0000 0000 0000 0000" type="text"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 material-icons-round text-primary/40">credit_card</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1">
+<label class="text-xs font-bold text-turtle-cream/60 uppercase tracking-wider">Expiry</label>
+<input class="w-full bg-background-dark border border-primary/20 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary/60" placeholder="MM / YY" type="text"/>
+</div>
+<div class="space-y-1">
+<label class="text-xs font-bold text-turtle-cream/60 uppercase tracking-wider">CVV</label>
+<input class="w-full bg-background-dark border border-primary/20 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary/60" placeholder="•••" type="text"/>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-3">
+<button class="w-full bg-primary hover:bg-primary/90 text-background-dark font-extrabold py-4 rounded-lg transition-all shadow-lg shadow-primary/20">
+                        Save Payment Method
+                    </button>
+<p class="text-[10px] text-center text-turtle-cream/40 px-4">
+                        By clicking save, you authorize SEOCloud to charge this card for your active hosting subscription.
+                    </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-primary/5 mt-12">
+<div class="flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-2 grayscale opacity-50">
+<div class="w-6 h-6 bg-primary rounded flex items-center justify-center">
+<span class="material-icons-round text-background-dark text-xs">shield</span>
+</div>
+<span class="text-sm font-bold tracking-tight text-white">SEOCloud</span>
+</div>
+<div class="flex gap-8 text-[11px] font-bold uppercase tracking-widest text-turtle-cream/30">
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Support Center</a>
+<a class="hover:text-primary transition-colors" href="#">API Docs</a>
+</div>
+<div class="text-[11px] text-turtle-cream/20">
+                © 2023 SEOCloud PBN Hosting. All Rights Reserved.
+            </div>
+</div>
+</footer>
+</body></html>

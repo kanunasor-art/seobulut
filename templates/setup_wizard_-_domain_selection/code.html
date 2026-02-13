@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SEOCloud Setup Wizard - Domain Selection</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#a4d6ad",
+                        "teal-accent": "#39AEA9",
+                        "background-light": "#f6f7f6",
+                        "background-dark": "#151d17",
+                        "surface-dark": "#1f2922",
+                        "card-dark": "#252d27",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(164, 214, 173, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(164, 214, 173, 0.2);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen font-display">
+<!-- Top Navigation / Stepper -->
+<nav class="border-b border-primary/10 bg-white/5 backdrop-blur-md sticky top-0 z-50">
+<div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-icons text-background-dark">turtle</span>
+</div>
+<span class="text-xl font-extrabold tracking-tight">SEO<span class="text-primary">Cloud</span></span>
+</div>
+<div class="flex flex-col items-center">
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1.5">
+<div class="w-8 h-8 rounded-full bg-primary text-background-dark flex items-center justify-center font-bold text-sm">1</div>
+<span class="text-xs font-semibold uppercase tracking-wider text-primary">Domains</span>
+</div>
+<div class="w-8 h-[1px] bg-primary/20"></div>
+<div class="flex items-center gap-1.5 opacity-40">
+<div class="w-8 h-8 rounded-full border border-slate-500 flex items-center justify-center font-bold text-sm">2</div>
+<span class="text-xs font-semibold uppercase tracking-wider">Server</span>
+</div>
+<div class="w-8 h-[1px] bg-primary/20"></div>
+<div class="flex items-center gap-1.5 opacity-40">
+<div class="w-8 h-8 rounded-full border border-slate-500 flex items-center justify-center font-bold text-sm">3</div>
+<span class="text-xs font-semibold uppercase tracking-wider">Config</span>
+</div>
+</div>
+<span class="text-[10px] text-slate-500 mt-1">Step 1 of 5</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-sm font-medium hover:text-primary transition-colors">Save &amp; Exit</button>
+</div>
+</div>
+</nav>
+<main class="max-w-7xl mx-auto px-6 py-12">
+<header class="text-center mb-16">
+<h1 class="text-4xl font-extrabold mb-4 tracking-tight">Let's start with your domains.</h1>
+<p class="text-slate-400 max-w-2xl mx-auto text-lg">Select how you'd like to add websites to your SEOCloud hosting. You can mix and match multiple methods.</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Option 1: Register New -->
+<div class="bg-surface-dark border border-primary/10 rounded-xl p-6 flex flex-col hover:border-teal-accent/50 transition-all duration-300 group">
+<div class="flex items-center justify-between mb-6">
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-background-dark transition-colors">
+<span class="material-icons">add_shopping_cart</span>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-widest text-slate-500">Method 01</span>
+</div>
+<h3 class="text-xl font-bold mb-2">Register New Domains</h3>
+<p class="text-sm text-slate-400 mb-6">Find the perfect domain name with competitive pricing and instant setup.</p>
+<div class="relative mb-4">
+<input class="w-full bg-background-dark border-primary/20 rounded-lg py-3 pl-4 pr-12 text-sm focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="find-your-niche.com" type="text"/>
+<button class="absolute right-2 top-2 h-8 w-8 bg-teal-accent text-background-dark rounded flex items-center justify-center">
+<span class="material-icons text-sm">search</span>
+</button>
+</div>
+<div class="flex-grow custom-scrollbar overflow-y-auto max-h-[220px] space-y-2 pr-2">
+<div class="bg-background-dark/50 p-3 rounded flex items-center justify-between border border-transparent hover:border-primary/30 transition-colors">
+<div>
+<p class="text-sm font-semibold">nichehacks.io</p>
+<p class="text-[10px] text-primary">Available</p>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold">$12.99</p>
+<button class="text-[10px] text-teal-accent font-bold uppercase hover:underline">Add</button>
+</div>
+</div>
+<div class="bg-background-dark/50 p-3 rounded flex items-center justify-between border border-transparent hover:border-primary/30 transition-colors">
+<div>
+<p class="text-sm font-semibold">myseoproject.com</p>
+<p class="text-[10px] text-primary">Available</p>
+</div>
+<div class="text-right">
+<p class="text-sm font-bold">$14.50</p>
+<button class="text-[10px] text-teal-accent font-bold uppercase hover:underline">Add</button>
+</div>
+</div>
+<div class="bg-background-dark/50 p-3 rounded flex items-center justify-between opacity-50">
+<div>
+<p class="text-sm font-semibold">seoking.net</p>
+<p class="text-[10px] text-red-400">Taken</p>
+</div>
+<span class="material-icons text-xs">close</span>
+</div>
+</div>
+</div>
+<!-- Option 2: Use Existing -->
+<div class="bg-surface-dark border-2 border-teal-accent rounded-xl p-6 flex flex-col relative">
+<div class="absolute -top-3 left-6 px-3 py-1 bg-teal-accent text-background-dark text-[10px] font-bold rounded-full uppercase tracking-widest">Selected</div>
+<div class="flex items-center justify-between mb-6">
+<div class="w-12 h-12 bg-teal-accent rounded-lg flex items-center justify-center text-background-dark">
+<span class="material-icons">language</span>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-widest text-slate-500">Method 02</span>
+</div>
+<h3 class="text-xl font-bold mb-2">Use My Own Domains</h3>
+<p class="text-sm text-slate-400 mb-6">Enter domains you already own. One per line for bulk adding.</p>
+<textarea class="w-full bg-background-dark border-teal-accent/30 rounded-lg p-4 text-sm font-mono focus:border-teal-accent focus:ring-1 focus:ring-teal-accent transition-all mb-4" placeholder="example.com
+my-blog.net
+portfolio.io" rows="4"></textarea>
+<div class="bg-teal-accent/5 border border-teal-accent/20 rounded-lg p-4">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-icons text-sm text-teal-accent">info</span>
+<span class="text-xs font-bold uppercase text-teal-accent">Nameserver Setup</span>
+</div>
+<p class="text-[11px] text-slate-400 mb-3 leading-relaxed">Please point your domain registrar's nameservers to:</p>
+<div class="space-y-1.5">
+<div class="flex items-center justify-between bg-background-dark p-2 rounded text-[11px] font-mono border border-teal-accent/10">
+<span>ns1.seocloud.io</span>
+<button class="material-icons text-xs text-slate-500 hover:text-white">content_copy</button>
+</div>
+<div class="flex items-center justify-between bg-background-dark p-2 rounded text-[11px] font-mono border border-teal-accent/10">
+<span>ns2.seocloud.io</span>
+<button class="material-icons text-xs text-slate-500 hover:text-white">content_copy</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Option 3: Buy Aged -->
+<div class="bg-surface-dark border border-primary/10 rounded-xl p-6 flex flex-col hover:border-teal-accent/50 transition-all duration-300 group">
+<div class="flex items-center justify-between mb-6">
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-background-dark transition-colors">
+<span class="material-icons">workspace_premium</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 bg-yellow-500/20 text-yellow-500 text-[9px] font-bold rounded uppercase">Premium</span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-slate-500">Method 03</span>
+</div>
+</div>
+<h3 class="text-xl font-bold mb-2">Buy Aged Domains</h3>
+<p class="text-sm text-slate-400 mb-6">Skip the sandbox. Boost your PBN with domains that already have authority.</p>
+<div class="flex-grow space-y-3 custom-scrollbar overflow-y-auto max-h-[300px] pr-1">
+<div class="bg-background-dark/50 p-4 rounded-lg border border-primary/5 hover:border-primary/20 transition-all">
+<div class="flex justify-between items-start mb-2">
+<p class="text-sm font-bold">TechVanguard.net</p>
+<span class="text-xs font-bold text-primary">$299</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1">
+<span class="text-[10px] text-slate-500 uppercase font-bold">DA</span>
+<span class="text-xs font-bold text-teal-accent">42</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="text-[10px] text-slate-500 uppercase font-bold">PA</span>
+<span class="text-xs font-bold text-teal-accent">38</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="text-[10px] text-slate-500 uppercase font-bold">Ref. IPs</span>
+<span class="text-xs font-bold text-teal-accent">142</span>
+</div>
+</div>
+</div>
+<div class="bg-background-dark/50 p-4 rounded-lg border border-primary/5 hover:border-primary/20 transition-all">
+<div class="flex justify-between items-start mb-2">
+<p class="text-sm font-bold">HealthPulse.com</p>
+<span class="text-xs font-bold text-primary">$450</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1">
+<span class="text-[10px] text-slate-500 uppercase font-bold">DA</span>
+<span class="text-xs font-bold text-teal-accent">31</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="text-[10px] text-slate-500 uppercase font-bold">PA</span>
+<span class="text-xs font-bold text-teal-accent">29</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="text-[10px] text-slate-500 uppercase font-bold">Ref. IPs</span>
+<span class="text-xs font-bold text-teal-accent">88</span>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full mt-4 py-3 bg-primary/10 text-primary font-bold text-sm rounded-lg hover:bg-primary hover:text-background-dark transition-all flex items-center justify-center gap-2">
+                    Browse Inventory <span class="material-icons text-sm">open_in_new</span>
+</button>
+</div>
+</div>
+<div class="mt-16 bg-surface-dark border border-primary/10 rounded-xl p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full border-2 border-primary border-t-transparent animate-spin-slow flex items-center justify-center">
+<span class="material-icons text-primary">check_circle</span>
+</div>
+<div>
+<h4 class="font-bold">Ready to proceed?</h4>
+<p class="text-sm text-slate-400">Step 1 of 5 completed. Next: Server &amp; Location Selection.</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-sm font-bold text-slate-400 hover:text-white transition-colors">Skip for now</button>
+<button class="bg-primary text-background-dark px-10 py-4 rounded-xl font-extrabold text-sm uppercase tracking-widest hover:scale-105 active:scale-95 transition-all shadow-[0_0_20px_rgba(164,214,173,0.3)]">
+                    Continue to Server Setup
+                </button>
+</div>
+</div>
+<!-- Trust Badges -->
+<div class="mt-12 flex justify-center items-center gap-12 opacity-30 grayscale hover:grayscale-0 transition-all duration-700">
+<div class="flex items-center gap-2">
+<span class="material-icons">verified_user</span>
+<span class="text-xs font-bold uppercase tracking-tighter">Secure Checkout</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-icons">speed</span>
+<span class="text-xs font-bold uppercase tracking-tighter">Instant Provisioning</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-icons">support_agent</span>
+<span class="text-xs font-bold uppercase tracking-tighter">24/7 SEO Support</span>
+</div>
+</div>
+</main>
+<!-- Footer Decorative Pattern -->
+<div class="fixed bottom-0 left-0 w-full h-1 bg-gradient-to-r from-primary/0 via-primary to-primary/0 opacity-20"></div>
+<div style="display: none;">
+<img data-alt="Abstract dark turtle shell pattern background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeOVPI2aop6Dh3FpoysseHCkMybR4sf_LSIOXSkyUL9LdzxbHyWfu1d7SNn3773dJtDuZ_9YVZ4IYwUhXgGgCZLDkC7UDLd4SO3YQ_zrMEfEyq2ZJnuuoO-ghfwOxK_EB_NWOsJxWUfE5TuagNR3a1ZkFbA6bhxDkL0sWEf0sYkilWKYP4SLFZkWDq888qhlufu0Mq746-w2aJhMKBYgReVd-vj06w3lLNPSzeMRwiWDUK6BXm9DgMDpSNuyuStPGLSMWmA8uC9fc"/>
+</div></body></html><!-- Images metadata (No images were used in this specific UI layout but required for compliance) -->

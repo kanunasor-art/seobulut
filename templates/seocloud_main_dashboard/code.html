@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SEOCloud Dashboard - Turtle Theme</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "turtle-bg": "#1A1A1A",
+                        "turtle-primary": "#A2D5AB",
+                        "turtle-secondary": "#39AEA9",
+                        "turtle-accent": "#E5EFC1",
+                        "turtle-muted": "#557B83",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply bg-turtle-bg text-turtle-accent font-display;
+            }
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(162, 213, 171, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(162, 213, 171, 0.2);
+            border-radius: 10px;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="transition-colors duration-300">
+<div class="flex h-screen overflow-hidden">
+<aside class="w-64 flex-shrink-0 border-r border-turtle-primary/10 bg-[#141414] hidden lg:flex flex-col">
+<div class="p-6 flex items-center gap-3">
+<div class="w-8 h-8 bg-turtle-primary rounded-lg flex items-center justify-center">
+<span class="material-icons-round text-turtle-bg font-bold">cloud</span>
+</div>
+<h1 class="text-xl font-extrabold tracking-tight text-white">SEO<span class="text-turtle-primary">Cloud</span></h1>
+</div>
+<nav class="flex-1 px-4 space-y-1 mt-4 overflow-y-auto custom-scrollbar">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-turtle-primary/10 text-turtle-primary font-semibold transition-all" href="#">
+<span class="material-icons-round">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-turtle-muted hover:bg-turtle-primary/5 hover:text-turtle-primary transition-all" href="#">
+<span class="material-icons-round">rss_feed</span>
+<span>Blogs</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-turtle-muted hover:bg-turtle-primary/5 hover:text-turtle-primary transition-all" href="#">
+<span class="material-icons-round">article</span>
+<span>Content</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-turtle-muted hover:bg-turtle-primary/5 hover:text-turtle-primary transition-all" href="#">
+<span class="material-icons-round">link</span>
+<span>Links</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-turtle-muted hover:bg-turtle-primary/5 hover:text-turtle-primary transition-all" href="#">
+<span class="material-icons-round">insights</span>
+<span>Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-turtle-muted hover:bg-turtle-primary/5 hover:text-turtle-primary transition-all" href="#">
+<span class="material-icons-round">smart_toy</span>
+<span>AI Coach</span>
+</a>
+<div class="pt-8 pb-4">
+<p class="px-4 text-xs font-bold text-turtle-muted uppercase tracking-widest">Preference</p>
+</div>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-turtle-muted hover:bg-turtle-primary/5 hover:text-turtle-primary transition-all" href="#">
+<span class="material-icons-round">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-turtle-muted hover:bg-turtle-primary/5 hover:text-turtle-primary transition-all" href="#">
+<span class="material-icons-round">payments</span>
+<span>Billing</span>
+</a>
+</nav>
+<div class="p-4 m-4 rounded-xl bg-turtle-primary/5 border border-turtle-primary/10">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-bold text-turtle-muted">PLAN USAGE</span>
+<span class="text-xs font-bold text-turtle-primary">80%</span>
+</div>
+<div class="w-full h-1.5 bg-turtle-bg rounded-full overflow-hidden">
+<div class="w-[80%] h-full bg-turtle-primary"></div>
+</div>
+<button class="w-full mt-4 py-2 px-4 bg-turtle-primary text-turtle-bg text-sm font-bold rounded-lg hover:brightness-110 transition-all">
+                Upgrade Plan
+            </button>
+</div>
+</aside>
+<main class="flex-1 flex flex-col min-w-0 overflow-y-auto bg-turtle-bg">
+<header class="h-16 flex items-center justify-between px-8 bg-turtle-bg/80 backdrop-blur-md border-b border-turtle-primary/5 sticky top-0 z-10">
+<div class="flex items-center gap-2">
+<h2 class="text-lg font-bold text-white">Network Overview</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="material-icons-round text-turtle-muted hover:text-turtle-primary cursor-pointer">notifications</span>
+<div class="absolute -top-1 -right-1 w-2 h-2 bg-turtle-secondary rounded-full ring-2 ring-turtle-bg"></div>
+</div>
+<div class="flex items-center gap-3 pl-6 border-l border-white/10">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold leading-none text-white">Alex Rivera</p>
+<p class="text-xs text-turtle-muted mt-1">SEO Architect</p>
+</div>
+<img class="w-10 h-10 rounded-xl object-cover ring-2 ring-turtle-primary/20" data-alt="Professional user profile avatar portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAf9RExubi9gV_uUyEDkUFpYbRhuZ9iuMdwSatdpjpfQRFKw3qTPk9aEztAGVaGrY26hMpnQWYcKt4xZZH_3vU8BESIMQ84r6AJNFgztuoQdBHrAXWCxb_fGf0V3ZlP5KwmY5BL0YIlJGzjk6xCZ_wHX5S4eGyZbsRhEdKPznZtbfJpBt3L78_EXi_looPK-Mar3M4GE1F0rVztZceDLWNh27EcLuVKkvGqyz8jbqq2M7WziQbafUkkzrqebR8fUTOM3ZcEZqQjm_4"/>
+</div>
+</div>
+</header>
+<div class="p-8 space-y-8">
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-white/5 p-6 rounded-xl border border-turtle-primary/10 shadow-sm hover:border-turtle-primary/20 transition-all group">
+<div class="flex items-center justify-between mb-4">
+<div class="p-2 bg-turtle-primary/10 rounded-lg text-turtle-primary">
+<span class="material-icons-round">language</span>
+</div>
+<span class="text-xs font-bold text-turtle-primary px-2 py-1 bg-turtle-primary/10 rounded">FULL</span>
+</div>
+<p class="text-turtle-muted text-sm font-medium">Active Blogs</p>
+<h3 class="text-2xl font-extrabold mt-1 text-white">5/5 <span class="text-sm font-normal text-turtle-muted ml-1">Slots</span></h3>
+</div>
+<div class="bg-white/5 p-6 rounded-xl border border-turtle-primary/10 shadow-sm hover:border-turtle-primary/20 transition-all group">
+<div class="flex items-center justify-between mb-4">
+<div class="p-2 bg-turtle-secondary/10 rounded-lg text-turtle-secondary">
+<span class="material-icons-round">trending_up</span>
+</div>
+<span class="text-xs font-bold text-turtle-secondary">+12%</span>
+</div>
+<p class="text-turtle-muted text-sm font-medium">Total Traffic</p>
+<h3 class="text-2xl font-extrabold mt-1 text-white">12.4k <span class="text-sm font-normal text-turtle-muted ml-1">Visits</span></h3>
+</div>
+<div class="bg-white/5 p-6 rounded-xl border border-turtle-primary/10 shadow-sm hover:border-turtle-primary/20 transition-all group">
+<div class="flex items-center justify-between mb-4">
+<div class="p-2 bg-turtle-primary/10 rounded-lg text-turtle-primary">
+<span class="material-icons-round">post_add</span>
+</div>
+<span class="text-xs font-bold text-turtle-primary">24 New</span>
+</div>
+<p class="text-turtle-muted text-sm font-medium">Published Posts</p>
+<h3 class="text-2xl font-extrabold mt-1 text-white">142 <span class="text-sm font-normal text-turtle-muted ml-1">Total</span></h3>
+</div>
+<div class="bg-white/5 p-6 rounded-xl border border-turtle-primary/10 shadow-sm hover:border-turtle-primary/20 transition-all group">
+<div class="flex items-center justify-between mb-4">
+<div class="p-2 bg-turtle-secondary/10 rounded-lg text-turtle-secondary">
+<span class="material-icons-round">verified</span>
+</div>
+<div class="flex text-turtle-secondary">
+<span class="material-icons-round text-sm">star</span>
+<span class="material-icons-round text-sm">star</span>
+<span class="material-icons-round text-sm">star</span>
+<span class="material-icons-round text-sm">star</span>
+<span class="material-icons-round text-sm">star</span>
+</div>
+</div>
+<p class="text-turtle-muted text-sm font-medium">Network Health</p>
+<h3 class="text-2xl font-extrabold mt-1 text-turtle-primary">Excellent</h3>
+</div>
+</section>
+<section class="bg-white/5 border border-turtle-primary/10 rounded-xl p-8 shadow-sm">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h3 class="text-xl font-bold text-white">Traffic Trend</h3>
+<p class="text-sm text-turtle-muted">Total visits across all blogs in the last 30 days</p>
+</div>
+<div class="flex items-center gap-2 bg-turtle-bg p-1 rounded-lg">
+<button class="px-4 py-1.5 text-xs font-bold bg-turtle-primary text-turtle-bg rounded-md shadow-sm">30 Days</button>
+<button class="px-4 py-1.5 text-xs font-bold text-turtle-muted">90 Days</button>
+<button class="px-4 py-1.5 text-xs font-bold text-turtle-muted">1 Year</button>
+</div>
+</div>
+<div class="relative h-[300px] w-full flex items-end justify-between px-2 pt-10">
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-10">
+<div class="border-b border-turtle-accent w-full h-0"></div>
+<div class="border-b border-turtle-accent w-full h-0"></div>
+<div class="border-b border-turtle-accent w-full h-0"></div>
+<div class="border-b border-turtle-accent w-full h-0"></div>
+</div>
+<svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 1000 300">
+<defs>
+<linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#39AEA9" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#39AEA9" stop-opacity="0"></stop>
+</linearGradient>
+</defs>
+<path d="M0,250 Q100,220 200,240 T400,180 T600,100 T800,120 T1000,50 L1000,300 L0,300 Z" fill="url(#chartFill)"></path>
+<path d="M0,250 Q100,220 200,240 T400,180 T600,100 T800,120 T1000,50" fill="none" stroke="#39AEA9" stroke-linecap="round" stroke-width="4"></path>
+</svg>
+<div class="absolute -bottom-6 left-0 right-0 flex justify-between text-[10px] font-bold text-turtle-muted uppercase">
+<span>01 Oct</span>
+<span>08 Oct</span>
+<span>15 Oct</span>
+<span>22 Oct</span>
+<span>29 Oct</span>
+</div>
+</div>
+</section>
+<section class="bg-white/5 border border-turtle-primary/10 rounded-xl overflow-hidden shadow-sm">
+<div class="p-6 border-b border-turtle-primary/5 flex items-center justify-between">
+<h3 class="text-xl font-bold text-white">Your Blogs</h3>
+<div class="flex items-center gap-3">
+<div class="relative">
+<span class="material-icons-round absolute left-3 top-1/2 -translate-y-1/2 text-turtle-muted text-sm">search</span>
+<input class="pl-10 pr-4 py-2 bg-turtle-bg border-none rounded-lg text-sm text-turtle-accent focus:ring-1 focus:ring-turtle-primary w-64" placeholder="Search domains..." type="text"/>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 bg-turtle-primary text-turtle-bg text-sm font-bold rounded-lg hover:brightness-110">
+<span class="material-icons-round text-sm">add</span>
+                            Add Blog
+                        </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-white/5 text-turtle-muted text-xs font-bold uppercase tracking-wider">
+<tr>
+<th class="px-6 py-4">Domain Name</th>
+<th class="px-6 py-4">Server Location</th>
+<th class="px-6 py-4 text-center">DA/PA</th>
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/5">
+<tr class="hover:bg-turtle-primary/5 transition-all">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-white/5 flex items-center justify-center">
+<span class="material-icons-round text-turtle-muted text-sm">public</span>
+</div>
+<span class="font-bold text-sm text-turtle-accent">techinsights-daily.com</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-sm text-turtle-muted">
+<span class="material-icons-round text-turtle-secondary text-base">place</span>
+                                    New York, USA
+                                </div>
+</td>
+<td class="px-6 py-4 text-center">
+<div class="flex justify-center gap-2">
+<span class="px-2 py-0.5 bg-turtle-bg rounded text-xs font-bold text-turtle-accent">42</span>
+<span class="px-2 py-0.5 bg-turtle-bg rounded text-xs font-bold text-turtle-muted">38</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 bg-turtle-primary/10 text-turtle-primary text-xs font-bold rounded-full">
+<span class="w-1.5 h-1.5 bg-turtle-primary rounded-full animate-pulse"></span>
+                                    Active
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-turtle-muted hover:text-turtle-primary transition-colors">
+<span class="material-icons-round">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-turtle-primary/5 transition-all">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-white/5 flex items-center justify-center">
+<span class="material-icons-round text-turtle-muted text-sm">public</span>
+</div>
+<span class="font-bold text-sm text-turtle-accent">london-lifestyle.co.uk</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-sm text-turtle-muted">
+<span class="material-icons-round text-turtle-secondary text-base">place</span>
+                                    London, UK
+                                </div>
+</td>
+<td class="px-6 py-4 text-center">
+<div class="flex justify-center gap-2">
+<span class="px-2 py-0.5 bg-turtle-bg rounded text-xs font-bold text-turtle-accent">28</span>
+<span class="px-2 py-0.5 bg-turtle-bg rounded text-xs font-bold text-turtle-muted">31</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 bg-turtle-primary/10 text-turtle-primary text-xs font-bold rounded-full">
+<span class="w-1.5 h-1.5 bg-turtle-primary rounded-full animate-pulse"></span>
+                                    Active
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-turtle-muted hover:text-turtle-primary transition-colors">
+<span class="material-icons-round">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-turtle-primary/5 transition-all">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-white/5 flex items-center justify-center">
+<span class="material-icons-round text-turtle-muted text-sm">public</span>
+</div>
+<span class="font-bold text-sm text-turtle-accent">green-finance.org</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-sm text-turtle-muted">
+<span class="material-icons-round text-turtle-secondary text-base">place</span>
+                                    Frankfurt, DE
+                                </div>
+</td>
+<td class="px-6 py-4 text-center">
+<div class="flex justify-center gap-2">
+<span class="px-2 py-0.5 bg-turtle-bg rounded text-xs font-bold text-turtle-accent">35</span>
+<span class="px-2 py-0.5 bg-turtle-bg rounded text-xs font-bold text-turtle-muted">42</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-500/10 text-amber-500 text-xs font-bold rounded-full">
+<span class="w-1.5 h-1.5 bg-amber-500 rounded-full"></span>
+                                    Maintenance
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-turtle-muted hover:text-turtle-primary transition-colors">
+<span class="material-icons-round">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-turtle-primary/5 transition-all">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-white/5 flex items-center justify-center">
+<span class="material-icons-round text-turtle-muted text-sm">public</span>
+</div>
+<span class="font-bold text-sm text-turtle-accent">minimalist-homes.io</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-sm text-turtle-muted">
+<span class="material-icons-round text-turtle-secondary text-base">place</span>
+                                    Singapore, SG
+                                </div>
+</td>
+<td class="px-6 py-4 text-center">
+<div class="flex justify-center gap-2">
+<span class="px-2 py-0.5 bg-turtle-bg rounded text-xs font-bold text-turtle-accent">19</span>
+<span class="px-2 py-0.5 bg-turtle-bg rounded text-xs font-bold text-turtle-muted">12</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 bg-turtle-primary/10 text-turtle-primary text-xs font-bold rounded-full">
+<span class="w-1.5 h-1.5 bg-turtle-primary rounded-full animate-pulse"></span>
+                                    Active
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-turtle-muted hover:text-turtle-primary transition-colors">
+<span class="material-icons-round">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 border-t border-white/5 bg-white/5 flex items-center justify-between">
+<p class="text-xs text-turtle-muted font-medium">Showing 4 of 5 blogs</p>
+<div class="flex gap-2">
+<button class="p-2 rounded border border-turtle-primary/10 hover:bg-turtle-primary/5 transition-all text-turtle-muted">
+<span class="material-icons-round text-sm">chevron_left</span>
+</button>
+<button class="p-2 rounded border border-turtle-primary/10 hover:bg-turtle-primary/5 transition-all text-turtle-muted">
+<span class="material-icons-round text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+<section class="bg-gradient-to-r from-turtle-primary/10 to-transparent p-6 rounded-xl border border-turtle-primary/20 flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="flex items-center gap-6">
+<div class="w-16 h-16 bg-turtle-bg rounded-2xl flex items-center justify-center border border-turtle-primary/30 shrink-0">
+<span class="material-icons-round text-turtle-primary text-4xl">psychology</span>
+</div>
+<div>
+<h4 class="text-lg font-bold text-white">AI SEO Coach Suggestion</h4>
+<p class="text-turtle-muted text-sm max-w-xl">"Your blog <span class="text-turtle-primary font-bold">techinsights-daily.com</span> is showing a 15% traffic drop. We recommend refreshing 3 older posts and adding 5 external backlinks this week to maintain its trajectory."</p>
+</div>
+</div>
+<button class="px-6 py-3 bg-turtle-bg text-turtle-primary border border-turtle-primary font-bold rounded-xl hover:bg-turtle-primary hover:text-turtle-bg transition-all whitespace-nowrap">
+                    Apply Strategy
+                </button>
+</section>
+</div>
+<footer class="p-8 border-t border-white/5 mt-auto flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-turtle-muted font-medium">
+<p>© 2024 SEOCloud Platform. All rights reserved.</p>
+<div class="flex items-center gap-6">
+<a class="hover:text-turtle-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-turtle-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-turtle-primary transition-colors" href="#">Knowledge Base</a>
+</div>
+</footer>
+</main>
+</div>
+
+</body></html>

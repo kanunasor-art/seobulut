@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Technical SEO Health Report | SEOCloud</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#38ada7",
+                        "mint": "#A2D5AB",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#141e1e",
+                        "card-dark": "#1c2a2a",
+                        "border-dark": "#2a3d3d",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-image: 
+                radial-gradient(circle at 2px 2px, rgba(56, 173, 167, 0.05) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        .gauge-gradient {
+            background: linear-gradient(135deg, #38ada7 0%, #A2D5AB 100%);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(56, 173, 167, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #38ada7;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen font-display">
+<!-- Sidebar (Abstracted for Context) -->
+<aside class="fixed left-0 top-0 h-full w-20 bg-background-light dark:bg-card-dark border-r border-slate-200 dark:border-border-dark flex flex-col items-center py-8 z-50">
+<div class="mb-10 text-primary">
+<span class="material-icons-round text-4xl">shield</span>
+</div>
+<nav class="flex flex-col space-y-8">
+<a class="p-3 text-slate-400 hover:text-primary transition-colors" href="#"><span class="material-icons-round">dashboard</span></a>
+<a class="p-3 bg-primary/10 text-primary rounded-lg transition-colors" href="#"><span class="material-icons-round">analytics</span></a>
+<a class="p-3 text-slate-400 hover:text-primary transition-colors" href="#"><span class="material-icons-round">dns</span></a>
+<a class="p-3 text-slate-400 hover:text-primary transition-colors" href="#"><span class="material-icons-round">settings</span></a>
+</nav>
+</aside>
+<main class="pl-20">
+<!-- Header -->
+<header class="h-20 border-b border-slate-200 dark:border-border-dark flex items-center justify-between px-8 sticky top-0 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md z-40">
+<div>
+<nav class="text-xs text-slate-400 mb-1 flex items-center space-x-2">
+<span>Analytics</span>
+<span class="material-icons-round text-xs">chevron_right</span>
+<span class="text-primary font-medium">Technical Health</span>
+</nav>
+<h1 class="text-xl font-bold tracking-tight">Technical SEO Health Report</h1>
+</div>
+<div class="flex items-center space-x-4">
+<button class="bg-primary/10 text-primary px-4 py-2 rounded-lg text-sm font-semibold flex items-center space-x-2 border border-primary/20 hover:bg-primary hover:text-white transition-all">
+<span class="material-icons-round text-sm">download</span>
+<span>Export Data</span>
+</button>
+<div class="h-10 w-10 rounded-full border border-primary/20 p-0.5 overflow-hidden">
+<img class="w-full h-full object-cover rounded-full" data-alt="User profile avatar portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3EiThOYTPgqluFRzu4OHpx-xlyYIxh_a0_kXrlVx3r7GiH2QC9571JHh74ibgAxtX75Qu-yVVvtybXeBufXD3O-f_b1iKgJ0bhUUL-ZAppVWHhg01lo73EpURx2m7EBfpUmcoTrcJOf5NB9-aOviQl5fKU7Ml_6QxDiKtkHReD8vCJYsVbNRd_AJ5mLeBicRA-oEZoToMxJx2_cjYOhYNOucSYbQQCX4aMst-dmutxy5lYKNP9WktVM7ia0McHB--AgIOwrYru8c"/>
+</div>
+</div>
+</header>
+<div class="p-8 max-w-[1400px] mx-auto space-y-8">
+<!-- Top Dashboard Section -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Health Score Gauge Card -->
+<div class="col-span-12 lg:col-span-4 bg-background-light dark:bg-card-dark p-6 rounded-xl border border-slate-200 dark:border-border-dark flex flex-col items-center justify-center relative overflow-hidden group">
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-primary/5 rounded-full blur-3xl group-hover:bg-primary/10 transition-colors"></div>
+<h3 class="text-sm font-semibold text-slate-400 mb-6 uppercase tracking-wider">Technical Health Score</h3>
+<div class="relative w-48 h-48">
+<!-- Background Circle -->
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-slate-100 dark:text-border-dark" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-width="12"></circle>
+<!-- Progress Circle -->
+<circle cx="96" cy="96" fill="transparent" r="88" stroke="url(#gaugeGradient)" stroke-dasharray="552.9" stroke-dashoffset="110" stroke-linecap="round" stroke-width="12"></circle>
+<defs>
+<lineargradient id="gaugeGradient" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#38ada7"></stop>
+<stop offset="100%" stop-color="#A2D5AB"></stop>
+</lineargradient>
+</defs>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-5xl font-extrabold tracking-tighter">82</span>
+<span class="text-xs font-bold text-mint uppercase">Optimized</span>
+</div>
+</div>
+<p class="mt-6 text-xs text-slate-400 text-center leading-relaxed">
+                        Your technical health has improved by <span class="text-mint font-bold">+4%</span> since the last deep crawl.
+                    </p>
+</div>
+<!-- Stats and Crawler Timeline -->
+<div class="col-span-12 lg:col-span-8 space-y-6">
+<!-- Quick Stats -->
+<div class="grid grid-cols-3 gap-6">
+<div class="bg-background-light dark:bg-card-dark p-5 rounded-xl border border-slate-200 dark:border-border-dark">
+<div class="flex items-center justify-between mb-2">
+<span class="text-slate-400 text-xs font-semibold uppercase tracking-wider">Total Pages</span>
+<span class="material-icons-round text-primary text-sm">pages</span>
+</div>
+<div class="text-2xl font-bold">12,482</div>
+<div class="mt-2 text-[10px] text-slate-500 font-medium">Synced with Sitemap.xml</div>
+</div>
+<div class="bg-background-light dark:bg-card-dark p-5 rounded-xl border border-slate-200 dark:border-border-dark">
+<div class="flex items-center justify-between mb-2">
+<span class="text-slate-400 text-xs font-semibold uppercase tracking-wider">Indexed</span>
+<span class="material-icons-round text-mint text-sm">check_circle</span>
+</div>
+<div class="text-2xl font-bold">11,204</div>
+<div class="mt-2 text-[10px] text-mint font-medium">92.4% Coverage</div>
+</div>
+<div class="bg-background-light dark:bg-card-dark p-5 rounded-xl border border-slate-200 dark:border-border-dark">
+<div class="flex items-center justify-between mb-2">
+<span class="text-slate-400 text-xs font-semibold uppercase tracking-wider">Crawl Errors</span>
+<span class="material-icons-round text-rose-500 text-sm">error_outline</span>
+</div>
+<div class="text-2xl font-bold">142</div>
+<div class="mt-2 text-[10px] text-rose-400 font-medium">Action Required</div>
+</div>
+</div>
+<!-- Crawler Timeline -->
+<div class="bg-background-light dark:bg-card-dark p-6 rounded-xl border border-slate-200 dark:border-border-dark flex-1">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-sm font-bold uppercase tracking-wider">Crawler Activity Timeline</h3>
+<div class="flex space-x-2">
+<span class="inline-flex items-center px-2 py-1 rounded bg-slate-100 dark:bg-border-dark text-[10px] text-slate-400">7 Days</span>
+<span class="inline-flex items-center px-2 py-1 rounded bg-primary/20 text-[10px] text-primary">24 Hours</span>
+</div>
+</div>
+<div class="flex items-end space-x-2 h-32 w-full px-2">
+<!-- Simple mock bar chart for activity -->
+<div class="bg-primary/20 hover:bg-primary transition-all rounded-t w-full h-[60%] group relative"><div class="hidden group-hover:block absolute -top-8 left-1/2 -translate-x-1/2 bg-black text-[10px] p-1 rounded">240 reqs</div></div>
+<div class="bg-primary/20 hover:bg-primary transition-all rounded-t w-full h-[45%] group relative"></div>
+<div class="bg-primary/20 hover:bg-primary transition-all rounded-t w-full h-[75%] group relative"></div>
+<div class="bg-primary/20 hover:bg-primary transition-all rounded-t w-full h-[30%] group relative"></div>
+<div class="bg-primary/20 hover:bg-primary transition-all rounded-t w-full h-[90%] group relative"></div>
+<div class="bg-primary/20 hover:bg-primary transition-all rounded-t w-full h-[55%] group relative"></div>
+<div class="bg-primary/20 hover:bg-primary transition-all rounded-t w-full h-[80%] group relative"></div>
+<div class="bg-primary/20 hover:bg-primary transition-all rounded-t w-full h-[40%] group relative"></div>
+<div class="bg-primary/20 hover:bg-primary transition-all rounded-t w-full h-[65%] group relative"></div>
+<div class="bg-primary/20 hover:bg-primary transition-all rounded-t w-full h-[20%] group relative"></div>
+<div class="bg-primary/20 hover:bg-primary transition-all rounded-t w-full h-[95%] group relative"></div>
+<div class="bg-primary/20 hover:bg-primary transition-all rounded-t w-full h-[50%] group relative"></div>
+</div>
+<div class="flex justify-between mt-4 px-2 text-[10px] text-slate-500 uppercase font-bold tracking-widest">
+<span>00:00 AM</span>
+<span>08:00 AM</span>
+<span>04:00 PM</span>
+<span>11:59 PM</span>
+</div>
+</div>
+</div>
+</div>
+<!-- URL Data Grid Section -->
+<div class="bg-background-light dark:bg-card-dark rounded-xl border border-slate-200 dark:border-border-dark overflow-hidden">
+<div class="p-6 border-b border-slate-200 dark:border-border-dark flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-center space-x-4">
+<div class="relative">
+<span class="material-icons-round absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+<input class="bg-slate-50 dark:bg-background-dark border-slate-200 dark:border-border-dark rounded-lg pl-10 pr-4 py-2 text-sm w-full md:w-64 focus:ring-primary focus:border-primary" placeholder="Search URLs..." type="text"/>
+</div>
+<button class="p-2 border border-slate-200 dark:border-border-dark rounded-lg text-slate-400 hover:text-primary transition-colors">
+<span class="material-icons-round">filter_list</span>
+</button>
+</div>
+<div class="flex items-center space-x-3">
+<button class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center space-x-2 hover:opacity-90 transition-opacity">
+<span class="material-icons-round text-sm">sync</span>
+<span>Bulk Re-index</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-[10px] font-bold text-slate-400 uppercase tracking-widest bg-slate-50 dark:bg-background-dark/50">
+<th class="px-6 py-4">Page URL</th>
+<th class="px-6 py-4">Index Status</th>
+<th class="px-6 py-4">Last Crawled</th>
+<th class="px-6 py-4 text-center">Load Speed</th>
+<th class="px-6 py-4 text-center">Issues</th>
+<th class="px-6 py-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-border-dark">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-background-dark/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-medium">/services/managed-hosting</span>
+<span class="text-[10px] text-slate-500 truncate max-w-[200px]">https://seocloud.turtle/services/managed-hosting</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center space-x-1.5 px-2 py-1 rounded bg-mint/10 text-mint text-[10px] font-bold uppercase">
+<span class="w-1 h-1 rounded-full bg-mint"></span>
+<span>Indexed</span>
+</span>
+</td>
+<td class="px-6 py-4 text-xs font-mono text-slate-500">2023-11-24 14:32</td>
+<td class="px-6 py-4">
+<div class="flex flex-col items-center">
+<span class="text-xs font-bold text-mint">0.8s</span>
+<div class="w-12 h-1 bg-slate-100 dark:bg-border-dark rounded-full mt-1 overflow-hidden">
+<div class="bg-mint h-full w-[85%]"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-xs text-slate-500">None</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-icons-round text-sm">refresh</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-background-dark/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-medium">/blog/advanced-pbn-tactics</span>
+<span class="text-[10px] text-slate-500 truncate max-w-[200px]">https://seocloud.turtle/blog/advanced-pbn-tactics</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center space-x-1.5 px-2 py-1 rounded bg-amber-500/10 text-amber-500 text-[10px] font-bold uppercase">
+<span class="w-1 h-1 rounded-full bg-amber-500"></span>
+<span>Pending</span>
+</span>
+</td>
+<td class="px-6 py-4 text-xs font-mono text-slate-500">2023-11-25 09:12</td>
+<td class="px-6 py-4">
+<div class="flex flex-col items-center">
+<span class="text-xs font-bold text-slate-400">1.4s</span>
+<div class="w-12 h-1 bg-slate-100 dark:bg-border-dark rounded-full mt-1 overflow-hidden">
+<div class="bg-amber-500 h-full w-[60%]"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-xs text-amber-500 bg-amber-500/5 px-2 py-0.5 rounded border border-amber-500/10">Slow Load</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="flex items-center ml-auto space-x-1 px-3 py-1.5 bg-primary/10 text-primary text-[10px] font-bold rounded uppercase hover:bg-primary hover:text-white transition-all">
+<span class="material-icons-round text-xs">rocket_launch</span>
+<span>Request</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-background-dark/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-medium">/api/v1/endpoints-old</span>
+<span class="text-[10px] text-slate-500 truncate max-w-[200px]">https://seocloud.turtle/api/v1/endpoints-old</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center space-x-1.5 px-2 py-1 rounded bg-rose-500/10 text-rose-500 text-[10px] font-bold uppercase">
+<span class="w-1 h-1 rounded-full bg-rose-500"></span>
+<span>Error 404</span>
+</span>
+</td>
+<td class="px-6 py-4 text-xs font-mono text-slate-500">2023-11-20 22:45</td>
+<td class="px-6 py-4">
+<div class="flex flex-col items-center">
+<span class="text-xs font-bold text-rose-500">--</span>
+<div class="w-12 h-1 bg-slate-100 dark:bg-border-dark rounded-full mt-1 overflow-hidden">
+<div class="bg-rose-500 h-full w-0"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-xs text-rose-500 bg-rose-500/5 px-2 py-0.5 rounded border border-rose-500/10">Broken Link</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-rose-500 transition-colors">
+<span class="material-icons-round text-sm">delete_outline</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-background-dark/30 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-medium">/about-us</span>
+<span class="text-[10px] text-slate-500 truncate max-w-[200px]">https://seocloud.turtle/about-us</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center space-x-1.5 px-2 py-1 rounded bg-slate-500/10 text-slate-500 text-[10px] font-bold uppercase">
+<span class="w-1 h-1 rounded-full bg-slate-500"></span>
+<span>NoIndex</span>
+</span>
+</td>
+<td class="px-6 py-4 text-xs font-mono text-slate-500">2023-11-26 11:00</td>
+<td class="px-6 py-4">
+<div class="flex flex-col items-center">
+<span class="text-xs font-bold text-mint">0.6s</span>
+<div class="w-12 h-1 bg-slate-100 dark:bg-border-dark rounded-full mt-1 overflow-hidden">
+<div class="bg-mint h-full w-[95%]"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-xs text-slate-500">Meta Tag</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-icons-round text-sm">edit</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 bg-slate-50 dark:bg-background-dark/50 border-t border-slate-200 dark:border-border-dark flex items-center justify-between">
+<span class="text-[10px] text-slate-500 font-bold uppercase">Showing 1 to 10 of 12,482 URLs</span>
+<div class="flex items-center space-x-2">
+<button class="p-1.5 rounded bg-white dark:bg-card-dark border border-slate-200 dark:border-border-dark text-slate-400 disabled:opacity-50" disabled="">
+<span class="material-icons-round text-sm">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded bg-primary text-white text-[10px] font-bold">1</button>
+<button class="w-8 h-8 rounded bg-white dark:bg-card-dark border border-slate-200 dark:border-border-dark text-slate-400 text-[10px] font-bold hover:border-primary hover:text-primary transition-colors">2</button>
+<button class="w-8 h-8 rounded bg-white dark:bg-card-dark border border-slate-200 dark:border-border-dark text-slate-400 text-[10px] font-bold hover:border-primary hover:text-primary transition-colors">3</button>
+<span class="text-slate-500">...</span>
+<button class="w-8 h-8 rounded bg-white dark:bg-card-dark border border-slate-200 dark:border-border-dark text-slate-400 text-[10px] font-bold hover:border-primary hover:text-primary transition-colors">1248</button>
+<button class="p-1.5 rounded bg-white dark:bg-card-dark border border-slate-200 dark:border-border-dark text-slate-400 hover:border-primary hover:text-primary transition-colors">
+<span class="material-icons-round text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bot Intelligence Feed Section -->
+<div class="grid grid-cols-12 gap-6">
+<div class="col-span-12 md:col-span-6 bg-background-light dark:bg-card-dark p-6 rounded-xl border border-slate-200 dark:border-border-dark">
+<h3 class="text-sm font-bold uppercase tracking-wider mb-6 flex items-center">
+<span class="material-icons-round text-primary mr-2 text-lg">smart_toy</span>
+                        Recent Crawler Visits
+                    </h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-3 rounded-lg border border-slate-100 dark:border-border-dark/50 bg-slate-50/50 dark:bg-background-dark/20">
+<div class="flex items-center space-x-3">
+<div class="bg-primary/20 p-2 rounded-lg"><span class="material-icons-round text-primary text-sm">android</span></div>
+<div class="flex flex-col">
+<span class="text-xs font-bold">Googlebot Desktop</span>
+<span class="text-[10px] text-slate-500">66.249.66.1</span>
+</div>
+</div>
+<span class="text-[10px] text-slate-500 font-mono">2 mins ago</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg border border-slate-100 dark:border-border-dark/50 bg-slate-50/50 dark:bg-background-dark/20">
+<div class="flex items-center space-x-3">
+<div class="bg-primary/20 p-2 rounded-lg"><span class="material-icons-round text-primary text-sm">smartphone</span></div>
+<div class="flex flex-col">
+<span class="text-xs font-bold">Googlebot Smartphone</span>
+<span class="text-[10px] text-slate-500">66.249.66.45</span>
+</div>
+</div>
+<span class="text-[10px] text-slate-500 font-mono">14 mins ago</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg border border-slate-100 dark:border-border-dark/50 bg-slate-50/50 dark:bg-background-dark/20">
+<div class="flex items-center space-x-3">
+<div class="bg-primary/20 p-2 rounded-lg"><span class="material-icons-round text-primary text-sm">search</span></div>
+<div class="flex flex-col">
+<span class="text-xs font-bold">Bingbot</span>
+<span class="text-[10px] text-slate-500">157.55.39.213</span>
+</div>
+</div>
+<span class="text-[10px] text-slate-500 font-mono">42 mins ago</span>
+</div>
+</div>
+</div>
+<div class="col-span-12 md:col-span-6 bg-background-light dark:bg-card-dark p-6 rounded-xl border border-slate-200 dark:border-border-dark">
+<h3 class="text-sm font-bold uppercase tracking-wider mb-6 flex items-center">
+<span class="material-icons-round text-primary mr-2 text-lg">psychology</span>
+                        Suggested Fixes
+                    </h3>
+<div class="space-y-3">
+<div class="p-3 rounded-lg border-l-4 border-rose-500 bg-rose-500/5">
+<h4 class="text-xs font-bold text-rose-500 mb-1">Fix 404 Links (High Priority)</h4>
+<p class="text-[11px] text-slate-500">142 pages are returning 404 errors. This may lead to de-indexation of linked pages.</p>
+</div>
+<div class="p-3 rounded-lg border-l-4 border-amber-500 bg-amber-500/5">
+<h4 class="text-xs font-bold text-amber-500 mb-1">Optimize Critical Rendering Path</h4>
+<p class="text-[11px] text-slate-500">Average load speed is 1.2s. Reduction to &lt;1s is recommended for mobile crawlers.</p>
+</div>
+<div class="p-3 rounded-lg border-l-4 border-primary bg-primary/5">
+<h4 class="text-xs font-bold text-primary mb-1">Submit New Sitemap</h4>
+<p class="text-[11px] text-slate-500">You have 12 new pages not yet included in the current sitemap.xml.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

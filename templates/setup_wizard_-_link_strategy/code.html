@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SEOCloud Setup Wizard - Link Strategy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#38ada7",
+                        "mint": "#A2D5AB",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#141e1e",
+                        "charcoal-dark": "#0a1111",
+                        "charcoal-light": "#1e2b2b",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; }
+        .step-active { color: #38ada7; }
+        .slider-thumb::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: #38ada7;
+            cursor: pointer;
+            border-radius: 50%;
+            border: 3px solid #141e1e;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen font-display">
+<!-- Navigation Header -->
+<nav class="border-b border-primary/10 bg-background-light dark:bg-charcoal-dark py-4 px-8 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+<span class="material-icons text-white text-xl">shield</span>
+</div>
+<span class="text-xl font-extrabold tracking-tight">SEO<span class="text-primary">Cloud</span></span>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-sm opacity-60">PBN Strategy Mode</span>
+<div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-icons text-sm">person</span>
+</div>
+</div>
+</nav>
+<main class="max-w-5xl mx-auto py-12 px-6">
+<!-- Stepper -->
+<div class="mb-12">
+<div class="flex items-center justify-between relative">
+<!-- Track -->
+<div class="absolute top-1/2 left-0 w-full h-0.5 bg-primary/10 -translate-y-1/2 z-0"></div>
+<div class="absolute top-1/2 left-0 w-3/4 h-0.5 bg-primary -translate-y-1/2 z-0"></div>
+<!-- Steps -->
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold shadow-lg shadow-primary/20">1</div>
+<span class="text-xs font-semibold opacity-60">General</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold shadow-lg shadow-primary/20">2</div>
+<span class="text-xs font-semibold opacity-60">PBNs</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold shadow-lg shadow-primary/20">3</div>
+<span class="text-xs font-semibold opacity-60">Content</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-primary ring-4 ring-primary/20 text-white flex items-center justify-center font-bold">4</div>
+<span class="text-xs font-bold text-primary">Links</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-background-light dark:bg-charcoal-light border-2 border-primary/30 text-primary/40 flex items-center justify-center font-bold">5</div>
+<span class="text-xs font-semibold opacity-40">Review</span>
+</div>
+</div>
+</div>
+<!-- Header Content -->
+<div class="mb-10">
+<h1 class="text-3xl font-extrabold mb-2">Link Strategy</h1>
+<p class="text-slate-500 dark:text-slate-400">Configure your money sites and define how backlinks should be distributed across your anchor text types.</p>
+</div>
+<!-- Money Sites Section -->
+<div class="space-y-6 mb-12">
+<div class="flex items-center justify-between">
+<h2 class="text-lg font-bold flex items-center gap-2">
+<span class="material-icons text-primary">monetization_on</span>
+                    Money Sites
+                </h2>
+<button class="bg-mint/10 hover:bg-mint/20 text-mint px-4 py-2 rounded-lg font-bold flex items-center gap-2 transition-all">
+<span class="material-icons text-sm">add</span>
+                    Add Money Site
+                </button>
+</div>
+<!-- Money Site Card 1 -->
+<div class="bg-white dark:bg-charcoal-light border border-primary/10 rounded-xl p-6 shadow-sm">
+<div class="grid grid-cols-12 gap-8">
+<!-- URL Input -->
+<div class="col-span-12 lg:col-span-4">
+<label class="block text-xs font-bold uppercase tracking-wider opacity-60 mb-2">Target URL</label>
+<input class="w-full bg-background-light dark:bg-background-dark border border-primary/20 rounded-lg px-4 py-2.5 text-sm focus:ring-primary focus:border-primary transition-all" placeholder="https://example.com/page" type="text" value="https://techgear-reviews.com/best-gaming-laptops"/>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-xs font-medium px-2 py-1 bg-primary/10 text-primary rounded">Tech Niche</span>
+<span class="text-xs font-medium px-2 py-1 bg-primary/10 text-primary rounded">Tier 1</span>
+</div>
+</div>
+<!-- Distribution Control -->
+<div class="col-span-12 lg:col-span-8 border-l border-primary/5 pl-0 lg:pl-8">
+<label class="block text-xs font-bold uppercase tracking-wider opacity-60 mb-4">Anchor Text Distribution</label>
+<div class="flex gap-4 mb-6">
+<div class="flex-1">
+<span class="text-[10px] font-bold opacity-50 block mb-1">BRANDED</span>
+<input class="w-full bg-background-light dark:bg-background-dark border border-primary/20 rounded-lg px-3 py-1.5 text-sm" type="number" value="40"/>
+</div>
+<div class="flex-1">
+<span class="text-[10px] font-bold opacity-50 block mb-1 text-primary">EXACT</span>
+<input class="w-full bg-background-light dark:bg-background-dark border border-primary/20 rounded-lg px-3 py-1.5 text-sm" type="number" value="20"/>
+</div>
+<div class="flex-1">
+<span class="text-[10px] font-bold opacity-50 block mb-1">GENERIC</span>
+<input class="w-full bg-background-light dark:bg-background-dark border border-primary/20 rounded-lg px-3 py-1.5 text-sm" type="number" value="40"/>
+</div>
+</div>
+<!-- Visual Distribution Bar -->
+<div class="relative h-4 w-full bg-background-light dark:bg-background-dark rounded-full overflow-hidden flex">
+<div class="h-full bg-primary/40" style="width: 40%" title="Branded: 40%"></div>
+<div class="h-full bg-primary" style="width: 20%" title="Exact: 20%"></div>
+<div class="h-full bg-mint/40" style="width: 40%" title="Generic: 40%"></div>
+</div>
+<div class="flex justify-between mt-2">
+<span class="text-[10px] font-semibold opacity-50">Safe Distribution Profile</span>
+<span class="text-[10px] font-bold text-mint">Total: 100%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Money Site Card 2 -->
+<div class="bg-white dark:bg-charcoal-light border border-primary/10 rounded-xl p-6 shadow-sm opacity-80 hover:opacity-100 transition-opacity">
+<div class="grid grid-cols-12 gap-8">
+<!-- URL Input -->
+<div class="col-span-12 lg:col-span-4">
+<label class="block text-xs font-bold uppercase tracking-wider opacity-60 mb-2">Target URL</label>
+<input class="w-full bg-background-light dark:bg-background-dark border border-primary/20 rounded-lg px-4 py-2.5 text-sm focus:ring-primary focus:border-primary transition-all" type="text" value="https://techgear-reviews.com/mechanical-keyboards"/>
+</div>
+<!-- Distribution Control -->
+<div class="col-span-12 lg:col-span-8 border-l border-primary/5 pl-0 lg:pl-8">
+<label class="block text-xs font-bold uppercase tracking-wider opacity-60 mb-4">Anchor Text Distribution</label>
+<div class="flex gap-4 mb-6">
+<div class="flex-1">
+<span class="text-[10px] font-bold opacity-50 block mb-1">BRANDED</span>
+<input class="w-full bg-background-light dark:bg-background-dark border border-primary/20 rounded-lg px-3 py-1.5 text-sm" type="number" value="30"/>
+</div>
+<div class="flex-1">
+<span class="text-[10px] font-bold opacity-50 block mb-1 text-primary">EXACT</span>
+<input class="w-full bg-background-light dark:bg-background-dark border border-primary/20 rounded-lg px-3 py-1.5 text-sm" type="number" value="10"/>
+</div>
+<div class="flex-1">
+<span class="text-[10px] font-bold opacity-50 block mb-1">GENERIC</span>
+<input class="w-full bg-background-light dark:bg-background-dark border border-primary/20 rounded-lg px-3 py-1.5 text-sm" type="number" value="60"/>
+</div>
+</div>
+<!-- Visual Distribution Bar -->
+<div class="relative h-4 w-full bg-background-light dark:bg-background-dark rounded-full overflow-hidden flex">
+<div class="h-full bg-primary/40" style="width: 30%"></div>
+<div class="h-full bg-primary" style="width: 10%"></div>
+<div class="h-full bg-mint/40" style="width: 60%"></div>
+</div>
+<div class="flex justify-between mt-2">
+<span class="text-[10px] font-semibold opacity-50">Natural Distribution Profile</span>
+<span class="text-[10px] font-bold text-mint">Total: 100%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Global Settings Section -->
+<div class="bg-primary/5 border border-primary/20 rounded-xl p-8 mb-12">
+<div class="flex flex-col md:flex-row gap-12 items-center">
+<div class="flex-1">
+<h3 class="text-xl font-bold mb-2 flex items-center gap-2">
+<span class="material-icons text-primary">speed</span>
+                        Natural Link Frequency
+                    </h3>
+<p class="text-sm opacity-60">Control the "Drip-feed" pace of your backlink profile to avoid algorithmic footprint. Conservative is recommended for new domains.</p>
+</div>
+<div class="flex-1 w-full max-w-md">
+<div class="flex justify-between mb-4 px-2">
+<span class="text-xs font-bold text-primary">CONSERVATIVE</span>
+<span class="text-xs font-bold opacity-40">AGGRESSIVE</span>
+</div>
+<input class="w-full h-2 bg-primary/20 rounded-lg appearance-none cursor-pointer slider-thumb" max="100" min="1" type="range" value="35"/>
+<div class="flex justify-between mt-4 text-[10px] font-bold px-2 uppercase opacity-40">
+<span>1 Link / 3 Days</span>
+<span>Daily Feed</span>
+<span>Multi-link Daily</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Navigation -->
+<div class="flex items-center justify-between border-t border-primary/10 pt-10">
+<button class="px-8 py-3 rounded-lg font-bold border border-primary/20 hover:bg-primary/5 transition-all text-sm uppercase tracking-widest">
+                Back to Content
+            </button>
+<div class="flex gap-4">
+<div class="hidden md:flex flex-col items-end justify-center mr-4">
+<span class="text-[10px] font-bold uppercase opacity-40 tracking-widest leading-none">Status</span>
+<span class="text-xs font-bold text-mint">All Settings Validated</span>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white px-10 py-3 rounded-lg font-bold shadow-lg shadow-primary/20 transition-all text-sm uppercase tracking-widest">
+                    Continue to Review
+                </button>
+</div>
+</div>
+</main>
+<!-- Side Decoration Elements -->
+<div class="fixed bottom-10 left-10 opacity-10 pointer-events-none select-none">
+<img alt="Turtle Logo" class="w-32 h-32" data-alt="Faded abstract turtle logo icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2Is_HFMAv--XNTav5zD7MOUH73MH5tea96UaR5LOIvl6E39XqUpaNfm6sZlGWJUbyyLI3nvuk10sA4VNkSiokOYBd8i1CbxcO5X0BhBTS9TaipzIpL9VuWKauGHEyYXoB7zQElUbXNJuhOj_-CZMvl5t7aG2wibK2s96dCU7i8wlR0v635K7v8t20jrIkjvTvCcLvQ0g5pR-in9G_Wc6xlrpzLufXjiiviI72Hs8XRMbjNqYob594CeCh-6rzVQ_irtR9ZHrR3RY"/>
+</div>
+</body></html>

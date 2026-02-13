@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SEOCloud | Blogs Management List</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#a4d6ad",
+                        "background-light": "#f6f7f6",
+                        "background-dark": "#151d17",
+                        "card-dark": "#1c261e",
+                        "border-dark": "#2a362d",
+                        "teal-accent": "#39AEA9",
+                        "cream-text": "#E5EFC1",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; }
+        .pulse-green {
+            box-shadow: 0 0 0 0 rgba(164, 214, 173, 0.7);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(164, 214, 173, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(164, 214, 173, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(164, 214, 173, 0); }
+        }
+        .row-hover-actions {
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+        tr:hover .row-hover-actions {
+            opacity: 1;
+        }
+        .sparkline-path {
+            stroke-dasharray: 100;
+            stroke-dashoffset: 0;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-gray-800 dark:text-cream-text font-display">
+<!-- Sidebar Navigation (Brief) -->
+<aside class="fixed left-0 top-0 h-full w-20 flex flex-col items-center py-8 bg-card-dark border-r border-border-dark z-50">
+<div class="mb-10 text-primary">
+<span class="material-icons-round text-4xl">vaping_rooms</span>
+</div>
+<nav class="flex flex-col gap-6">
+<a class="p-3 bg-primary/20 text-primary rounded-xl" href="#"><span class="material-icons-round">dashboard</span></a>
+<a class="p-3 text-gray-500 hover:text-primary transition-colors" href="#"><span class="material-icons-round">language</span></a>
+<a class="p-3 text-gray-500 hover:text-primary transition-colors" href="#"><span class="material-icons-round">article</span></a>
+<a class="p-3 text-gray-500 hover:text-primary transition-colors" href="#"><span class="material-icons-round">bar_chart</span></a>
+<a class="p-3 text-gray-500 hover:text-primary transition-colors" href="#"><span class="material-icons-round">settings</span></a>
+</nav>
+</aside>
+<!-- Main Content -->
+<main class="ml-20 p-8 min-h-screen">
+<!-- Header Section -->
+<header class="flex justify-between items-center mb-10">
+<div>
+<h1 class="text-3xl font-bold tracking-tight">Blogs Management</h1>
+<p class="text-gray-500 mt-1">Manage and monitor your private blog network health and performance.</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 bg-primary/10 hover:bg-primary/20 text-primary px-4 py-2 rounded-lg border border-primary/30 transition-all">
+<span class="material-icons-round text-sm">download</span>
+<span>Export CSV</span>
+</button>
+<button class="flex items-center gap-2 bg-primary hover:bg-primary/90 text-background-dark px-6 py-2 rounded-lg font-bold transition-all shadow-lg shadow-primary/20">
+<span class="material-icons-round">add</span>
+<span>Add New Blog</span>
+</button>
+</div>
+</header>
+<!-- Stats Overview -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+<div class="bg-card-dark border border-border-dark p-5 rounded-xl">
+<p class="text-gray-500 text-sm font-medium">Total Blogs</p>
+<div class="flex items-end gap-2 mt-1">
+<span class="text-3xl font-bold">142</span>
+<span class="text-primary text-sm mb-1">+4 this month</span>
+</div>
+</div>
+<div class="bg-card-dark border border-border-dark p-5 rounded-xl">
+<p class="text-gray-500 text-sm font-medium">Healthy Status</p>
+<div class="flex items-end gap-2 mt-1">
+<span class="text-3xl font-bold">98.4%</span>
+<div class="w-2 h-2 rounded-full bg-primary mb-2 pulse-green"></div>
+</div>
+</div>
+<div class="bg-card-dark border border-border-dark p-5 rounded-xl">
+<p class="text-gray-500 text-sm font-medium">Monthly Traffic</p>
+<div class="flex items-end gap-2 mt-1">
+<span class="text-3xl font-bold">842.1k</span>
+<span class="text-teal-accent text-sm mb-1">↑ 12%</span>
+</div>
+</div>
+<div class="bg-card-dark border border-border-dark p-5 rounded-xl">
+<p class="text-gray-500 text-sm font-medium">Active Backlinks</p>
+<div class="flex items-end gap-2 mt-1">
+<span class="text-3xl font-bold">3,892</span>
+<span class="text-gray-500 text-sm mb-1">Across network</span>
+</div>
+</div>
+</div>
+<!-- Table Filters -->
+<div class="bg-card-dark border border-border-dark rounded-xl mb-6 p-4">
+<div class="flex flex-wrap items-center gap-4">
+<div class="flex-1 relative">
+<span class="material-icons-round absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">search</span>
+<input class="w-full bg-background-dark border-border-dark rounded-lg py-2.5 pl-10 pr-4 text-cream-text focus:ring-primary focus:border-primary" placeholder="Search blogs by name, URL, or niche..." type="text"/>
+</div>
+<select class="bg-background-dark border-border-dark rounded-lg py-2.5 pl-4 pr-10 text-cream-text focus:ring-primary">
+<option>All Locations</option>
+<option>United States</option>
+<option>United Kingdom</option>
+<option>Germany</option>
+</select>
+<select class="bg-background-dark border-border-dark rounded-lg py-2.5 pl-4 pr-10 text-cream-text focus:ring-primary">
+<option>All Statuses</option>
+<option>Active</option>
+<option>Indexing</option>
+<option>Error</option>
+</select>
+<button class="flex items-center gap-2 bg-border-dark hover:bg-border-dark/80 px-4 py-2.5 rounded-lg transition-colors">
+<span class="material-icons-round text-sm">filter_list</span>
+<span>More Filters</span>
+</button>
+</div>
+</div>
+<!-- Data Table -->
+<div class="bg-card-dark border border-border-dark rounded-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-background-dark/50 border-b border-border-dark">
+<tr>
+<th class="px-6 py-4 font-semibold text-gray-400 text-xs uppercase tracking-wider">
+<input class="rounded border-border-dark bg-background-dark text-primary focus:ring-primary" type="checkbox"/>
+</th>
+<th class="px-6 py-4 font-semibold text-gray-400 text-xs uppercase tracking-wider">Blog Name</th>
+<th class="px-6 py-4 font-semibold text-gray-400 text-xs uppercase tracking-wider">Location</th>
+<th class="px-6 py-4 font-semibold text-gray-400 text-xs uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 font-semibold text-gray-400 text-xs uppercase tracking-wider">Traffic (30d)</th>
+<th class="px-6 py-4 font-semibold text-gray-400 text-xs uppercase tracking-wider">Posts</th>
+<th class="px-6 py-4 font-semibold text-gray-400 text-xs uppercase tracking-wider">Links</th>
+<th class="px-6 py-4 font-semibold text-gray-400 text-xs uppercase tracking-wider"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-dark">
+<!-- Row 1 -->
+<tr class="hover:bg-background-dark/30 transition-colors group">
+<td class="px-6 py-4">
+<input class="rounded border-border-dark bg-background-dark text-primary focus:ring-primary" type="checkbox"/>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-border-dark flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Small tech blog favicon icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7e_4U9ro6_NBQI-_HHXuBi_2n68mf1Y3WVXXxCw5MMjuyDrT3uuKfU64K6WZt7kKc9nT3nkcpz5jf4aY5Br3TkEbr7fm4d-36XkPr-aGk9N7pJasxpUkPVDyT1a2Hr5EshQGmO83NzvVZCxpVZnmCVGfWjITPFs1870MTHXi1zSbzoHN-kyTZZI5RTGb4uFUjzclgB4tm0DFuK6lQVZI21cyBhlCEPOopgMuKQ0IeX-I36v-te432hhywSmUGdtZ6PwtrpQB28rE"/>
+</div>
+<div>
+<div class="font-bold text-cream-text">TechVentures Hub</div>
+<div class="text-xs text-gray-500">techventures-hub.io</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-lg">🇺🇸</span>
+<span class="text-sm">San Francisco</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary pulse-green"></div>
+<span class="text-sm font-medium text-primary">Active</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<span class="text-sm font-bold">12.4k</span>
+<svg class="w-20 h-8 text-teal-accent" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 100 30">
+<path d="M0 25 L10 20 L20 22 L30 10 L40 18 L50 5 L60 15 L70 12 L80 20 L90 8 L100 15" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-medium">248</td>
+<td class="px-6 py-4 text-sm font-medium">84</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 row-hover-actions">
+<button class="p-2 text-gray-500 hover:text-primary hover:bg-primary/10 rounded-lg transition-all" title="New Post">
+<span class="material-icons-round text-sm">edit_note</span>
+</button>
+<button class="p-2 text-gray-500 hover:text-teal-accent hover:bg-teal-accent/10 rounded-lg transition-all" title="Analytics">
+<span class="material-icons-round text-sm">query_stats</span>
+</button>
+<button class="p-2 text-gray-500 hover:text-white hover:bg-white/10 rounded-lg transition-all" title="Settings">
+<span class="material-icons-round text-sm">settings</span>
+</button>
+<button class="p-2 text-gray-500 hover:text-white rounded-lg"><span class="material-icons-round text-sm">expand_more</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-background-dark/30 transition-colors group">
+<td class="px-6 py-4">
+<input class="rounded border-border-dark bg-background-dark text-primary focus:ring-primary" type="checkbox"/>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-border-dark flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Minimalist geometric logo placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkqaoS2KFRr3oiOkg-dR7m7RSjCusbfeh22M6brBanINj2UwSAf8pyCvO1tu-BNKZxEcEhazN7YnOBXJKrs20yBRQ0oPjXEjLijxO2FWOwUxQDX1Axwld6F65pF4RQBclJiekD_o1Gyhx_QLgpOuOHGSMiFk6kGBNrcoMV8s0RjUGw0TOH7DSsssAwv-EXK1WPKs2D02-6vvVpakaJK20amjuAL0s8TRs4aD3YmT1_BWwmwBMWRJs5L_qHKtWe9w9FW2yZxUZt_2k"/>
+</div>
+<div>
+<div class="font-bold text-cream-text">GreenLife Pulse</div>
+<div class="text-xs text-gray-500">green-life-pulse.com</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-lg">🇩🇪</span>
+<span class="text-sm">Berlin</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary pulse-green"></div>
+<span class="text-sm font-medium text-primary">Active</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<span class="text-sm font-bold">8.2k</span>
+<svg class="w-20 h-8 text-teal-accent" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 100 30">
+<path d="M0 10 L15 15 L30 12 L45 25 L60 20 L75 22 L100 5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-medium">112</td>
+<td class="px-6 py-4 text-sm font-medium">42</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 row-hover-actions">
+<button class="p-2 text-gray-500 hover:text-primary hover:bg-primary/10 rounded-lg transition-all" title="New Post">
+<span class="material-icons-round text-sm">edit_note</span>
+</button>
+<button class="p-2 text-gray-500 hover:text-teal-accent hover:bg-teal-accent/10 rounded-lg transition-all" title="Analytics">
+<span class="material-icons-round text-sm">query_stats</span>
+</button>
+<button class="p-2 text-gray-500 hover:text-white hover:bg-white/10 rounded-lg transition-all" title="Settings">
+<span class="material-icons-round text-sm">settings</span>
+</button>
+<button class="p-2 text-gray-500 hover:text-white rounded-lg"><span class="material-icons-round text-sm">expand_more</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3 - Expanded Detail Example -->
+<tr class="bg-background-dark/40 border-l-4 border-primary">
+<td class="px-6 py-4">
+<input class="rounded border-border-dark bg-background-dark text-primary focus:ring-primary" type="checkbox"/>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-border-dark flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Abstract gradient blog logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtzYnQN3qFwH1tMpJmKDKj8-Tv4XhYZ5uRLYII9zreWJKycdvR55bTrfBbEUcZeBqdX0edy4f59o3RmCxiKDOMDenLQRueKKD8Wgn4tF2L-fdnJez-knwpzcJk2WJwdJx2e6lsDAQEh-SVlWlYoXU7SX7M8dY5B-rG0UGSKusWJV5HTk1VFmmHmxCz3v4CwF4do8SQSntPmYPhBL91AN2Dxm0Brb62d9ZhMLv0z6OchKBcrfntZhwbeBUoJEnvZnar6B0EGm_06Sc"/>
+</div>
+<div>
+<div class="font-bold text-cream-text">Crypto Daily Flow</div>
+<div class="text-xs text-gray-500">cryptodaily.flow</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-lg">🇨🇦</span>
+<span class="text-sm">Toronto</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-yellow-400"></div>
+<span class="text-sm font-medium text-yellow-400">Indexing</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<span class="text-sm font-bold">45.1k</span>
+<svg class="w-20 h-8 text-teal-accent" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 100 30">
+<path d="M0 28 L20 25 L40 20 L60 15 L80 10 L100 2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-medium">512</td>
+<td class="px-6 py-4 text-sm font-medium">156</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 text-primary hover:bg-primary/10 rounded-lg transition-all"><span class="material-icons-round text-sm">expand_less</span></button>
+</div>
+</td>
+</tr>
+<!-- Expanded Content -->
+<tr class="bg-background-dark/20 border-b border-border-dark">
+<td class="px-14 py-6" colspan="8">
+<div class="grid grid-cols-4 gap-12">
+<div>
+<h4 class="text-xs font-bold text-gray-500 uppercase mb-3">Index Status</h4>
+<div class="space-y-2">
+<div class="flex justify-between text-sm">
+<span class="text-gray-400">Google Indexed</span>
+<span class="text-primary font-medium">482 / 512</span>
+</div>
+<div class="w-full bg-border-dark h-1.5 rounded-full">
+<div class="bg-primary h-full rounded-full" style="width: 94%"></div>
+</div>
+<p class="text-[10px] text-gray-500 italic">Last verified: 2 hours ago</p>
+</div>
+</div>
+<div>
+<h4 class="text-xs font-bold text-gray-500 uppercase mb-3">Performance Details</h4>
+<ul class="text-sm space-y-2">
+<li class="flex justify-between"><span class="text-gray-400">Avg. Load Time</span><span class="text-cream-text">1.2s</span></li>
+<li class="flex justify-between"><span class="text-gray-400">Server Health</span><span class="text-primary">Excellent</span></li>
+<li class="flex justify-between"><span class="text-gray-400">Uptime (30d)</span><span class="text-cream-text">99.98%</span></li>
+</ul>
+</div>
+<div>
+<h4 class="text-xs font-bold text-gray-500 uppercase mb-3">Synchronization</h4>
+<ul class="text-sm space-y-2">
+<li class="flex justify-between"><span class="text-gray-400">Last Sync</span><span class="text-cream-text">Oct 14, 09:22 AM</span></li>
+<li class="flex justify-between"><span class="text-gray-400">Auto-Update</span><span class="text-primary">Enabled</span></li>
+<li class="flex justify-between"><span class="text-gray-400">Plugins</span><span class="text-cream-text">12 Updated</span></li>
+</ul>
+</div>
+<div class="flex flex-col justify-center">
+<button class="w-full bg-border-dark hover:bg-border-dark/80 py-2 rounded-lg text-sm font-medium mb-2 transition-all">Full Site Audit</button>
+<button class="w-full border border-border-dark hover:bg-white/5 py-2 rounded-lg text-sm font-medium transition-all">Connection Logs</button>
+</div>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-background-dark/30 transition-colors group">
+<td class="px-6 py-4">
+<input class="rounded border-border-dark bg-background-dark text-primary focus:ring-primary" type="checkbox"/>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-border-dark flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Code snippet or tech icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAP3JDVDS8hUrv15gRJvqFEpm4JOENjKyHwqRIHTfBa_V9pUNs6Hzoze4ZoolitbeX-MmF6wnBLu_jTCO6rpr1dY4dHFpomKz1SWyxvEmCoENnIoBWviJobejtdyda61NsNnzVuwAzer-IbD3hYJQuffwRDw68TVL-jjgOzngCu63XQh2T-QRDM2Wy8SjZDs6B2itTgKNw9w9rKPc0KCe5i4nfjCqjnBmqyrRTVvsYYywhVhxZIZE6cRNUAxpRoGiTp9PYVFchQ5Es"/>
+</div>
+<div>
+<div class="font-bold text-cream-text">DevInsights Pro</div>
+<div class="text-xs text-gray-500">devinsights.pro</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-lg">🇬🇧</span>
+<span class="text-sm">London</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary pulse-green"></div>
+<span class="text-sm font-medium text-primary">Active</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<span class="text-sm font-bold">5.4k</span>
+<svg class="w-20 h-8 text-teal-accent" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 100 30">
+<path d="M0 20 L20 18 L40 22 L60 25 L80 15 L100 18" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-medium">89</td>
+<td class="px-6 py-4 text-sm font-medium">31</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 row-hover-actions">
+<button class="p-2 text-gray-500 hover:text-primary hover:bg-primary/10 rounded-lg transition-all" title="New Post">
+<span class="material-icons-round text-sm">edit_note</span>
+</button>
+<button class="p-2 text-gray-500 hover:text-teal-accent hover:bg-teal-accent/10 rounded-lg transition-all" title="Analytics">
+<span class="material-icons-round text-sm">query_stats</span>
+</button>
+<button class="p-2 text-gray-500 hover:text-white hover:bg-white/10 rounded-lg transition-all" title="Settings">
+<span class="material-icons-round text-sm">settings</span>
+</button>
+<button class="p-2 text-gray-500 hover:text-white rounded-lg"><span class="material-icons-round text-sm">expand_more</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 bg-background-dark/50 border-t border-border-dark flex items-center justify-between">
+<span class="text-sm text-gray-500">Showing 1-10 of 142 blogs</span>
+<div class="flex items-center gap-2">
+<button class="p-2 border border-border-dark rounded-lg text-gray-500 hover:text-cream-text hover:bg-border-dark transition-all disabled:opacity-50" disabled="">
+<span class="material-icons-round">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center bg-primary text-background-dark font-bold rounded-lg">1</button>
+<button class="w-10 h-10 flex items-center justify-center hover:bg-border-dark text-gray-500 hover:text-cream-text rounded-lg transition-all">2</button>
+<button class="w-10 h-10 flex items-center justify-center hover:bg-border-dark text-gray-500 hover:text-cream-text rounded-lg transition-all">3</button>
+<span class="text-gray-500">...</span>
+<button class="w-10 h-10 flex items-center justify-center hover:bg-border-dark text-gray-500 hover:text-cream-text rounded-lg transition-all">15</button>
+<button class="p-2 border border-border-dark rounded-lg text-gray-500 hover:text-cream-text hover:bg-border-dark transition-all">
+<span class="material-icons-round">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Bulk Action Floating Bar -->
+<div class="fixed bottom-10 left-1/2 -translate-x-1/2 bg-primary text-background-dark px-6 py-3 rounded-full flex items-center gap-8 shadow-2xl z-50 invisible opacity-0">
+<div class="flex items-center gap-2 border-r border-background-dark/20 pr-8">
+<span class="font-bold">4 Blogs selected</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 font-semibold hover:bg-background-dark/5 px-3 py-1 rounded transition-all">
+<span class="material-icons-round text-lg">edit</span>
+                Bulk Update
+            </button>
+<button class="flex items-center gap-2 font-semibold hover:bg-background-dark/5 px-3 py-1 rounded transition-all">
+<span class="material-icons-round text-lg">refresh</span>
+                Force Sync
+            </button>
+<button class="flex items-center gap-2 font-semibold hover:bg-background-dark/5 px-3 py-1 rounded transition-all">
+<span class="material-icons-round text-lg">category</span>
+                Assign Category
+            </button>
+<button class="flex items-center gap-2 font-semibold text-red-800 hover:bg-red-800/10 px-3 py-1 rounded transition-all">
+<span class="material-icons-round text-lg">delete</span>
+                Delete
+            </button>
+</div>
+<button class="ml-4 text-background-dark/50 hover:text-background-dark transition-all"><span class="material-icons-round">close</span></button>
+</div>
+</body></html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SEOCloud - Platform Features Showcase</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#38ada7",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#141e1e",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        .grid-pattern {
+            background-image: radial-gradient(#38ada7 0.5px, transparent 0.5px);
+            background-size: 32px 32px;
+            opacity: 0.1;
+        }
+        .step-gradient {
+            background: linear-gradient(135deg, rgba(56, 173, 167, 0.1) 0%, rgba(20, 30, 30, 0) 100%);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(56, 173, 167, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #38ada7;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100 antialiased font-display">
+<!-- Header / Nav (Contextual) -->
+<header class="sticky top-0 z-50 border-b border-primary/10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-icons text-white">shield</span>
+</div>
+<span class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">SEO<span class="text-primary">Cloud</span></span>
+</div>
+<nav class="hidden md:flex items-center gap-8 text-sm font-medium opacity-80">
+<a class="hover:text-primary transition-colors" href="#">Features</a>
+<a class="hover:text-primary transition-colors" href="#">Solutions</a>
+<a class="hover:text-primary transition-colors" href="#">How it Works</a>
+<a class="hover:text-primary transition-colors" href="#">Pricing</a>
+</nav>
+<button class="bg-primary hover:bg-primary/90 text-white px-6 py-2.5 rounded-lg font-semibold transition-all">
+                Get Started
+            </button>
+</div>
+</header>
+<!-- Main Section -->
+<section class="relative py-24 overflow-hidden">
+<!-- Technical Grid Overlay -->
+<div class="absolute inset-0 grid-pattern pointer-events-none"></div>
+<!-- Background Accents -->
+<div class="absolute top-1/4 -left-24 w-96 h-96 bg-primary/10 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-1/4 -right-24 w-96 h-96 bg-primary/5 rounded-full blur-[120px]"></div>
+<div class="max-w-7xl mx-auto px-6 relative z-10">
+<!-- Header -->
+<div class="text-center max-w-3xl mx-auto mb-20">
+<span class="text-primary font-bold tracking-widest uppercase text-xs mb-4 block">The SEOCloud Workflow</span>
+<h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-6">
+                    Launch Your Network in <span class="text-primary">4 Steps</span>
+</h1>
+<p class="text-lg text-slate-600 dark:text-slate-400">
+                    Simplified PBN hosting infrastructure that scales with your ambition. No technical overhead, just pure ranking power.
+                </p>
+</div>
+<!-- Horizontal Steps Container -->
+<div class="relative">
+<!-- Timeline Connecting Line (Hidden on Mobile) -->
+<div class="hidden lg:block absolute top-1/2 left-0 w-full h-0.5 bg-primary/10 -translate-y-1/2 z-0">
+<div class="absolute top-0 left-0 h-full bg-primary/50 w-3/4"></div>
+</div>
+<!-- Scrollable Wrapper -->
+<div class="flex flex-col lg:flex-row gap-8 lg:gap-12 relative z-10 overflow-x-auto pb-12 lg:pb-0 custom-scrollbar">
+<!-- Step 1 -->
+<div class="flex-shrink-0 w-full lg:w-1/4 group">
+<div class="bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-primary/20 p-8 rounded-xl hover:border-primary/50 transition-all duration-300 h-full flex flex-col step-gradient">
+<div class="flex items-center justify-between mb-8">
+<span class="text-5xl font-black text-primary/20 group-hover:text-primary/40 transition-colors italic">01</span>
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+<span class="material-icons">language</span>
+</div>
+</div>
+<h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Choose Domains</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-8">
+                                Connect your own high-authority domains or select from our verified marketplace. Automatic DNS configuration included.
+                            </p>
+<div class="mt-auto pt-6 border-t border-slate-200 dark:border-primary/10">
+<div class="bg-background-dark/80 rounded-lg p-3 overflow-hidden border border-primary/5">
+<div class="flex gap-2 items-center mb-2">
+<div class="w-2 h-2 rounded-full bg-red-500"></div>
+<div class="w-2 h-2 rounded-full bg-yellow-500"></div>
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+</div>
+<div class="h-2 w-full bg-primary/20 rounded-full mb-1"></div>
+<div class="h-2 w-2/3 bg-primary/10 rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="flex-shrink-0 w-full lg:w-1/4 group">
+<div class="bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-primary/20 p-8 rounded-xl hover:border-primary/50 transition-all duration-300 h-full flex flex-col step-gradient">
+<div class="flex items-center justify-between mb-8">
+<span class="text-5xl font-black text-primary/20 group-hover:text-primary/40 transition-colors italic">02</span>
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+<span class="material-icons">dashboard_customize</span>
+</div>
+</div>
+<h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Design Network</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-8">
+                                Use our visual builder to deploy unique footprints. Choose themes, plugins, and structures that look 100% natural.
+                            </p>
+<div class="mt-auto pt-6 border-t border-slate-200 dark:border-primary/10">
+<div class="bg-background-dark/80 rounded-lg p-3 flex gap-2 border border-primary/5">
+<div class="w-1/3 aspect-square bg-primary/20 rounded flex items-center justify-center">
+<span class="material-icons text-primary text-xs">add</span>
+</div>
+<div class="w-2/3 space-y-2">
+<div class="h-2 w-full bg-primary/10 rounded"></div>
+<div class="h-2 w-full bg-primary/10 rounded"></div>
+<div class="h-2 w-1/2 bg-primary/10 rounded"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="flex-shrink-0 w-full lg:w-1/4 group">
+<div class="bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-primary/20 p-8 rounded-xl hover:border-primary/50 transition-all duration-300 h-full flex flex-col step-gradient">
+<div class="flex items-center justify-between mb-8">
+<span class="text-5xl font-black text-primary/20 group-hover:text-primary/40 transition-colors italic">03</span>
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+<span class="material-icons">auto_fix_high</span>
+</div>
+</div>
+<h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">AI Content Setup</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-8">
+                                Schedule human-like content generation. Our TurtleAI engine creates topical, optimized articles on autopilot.
+                            </p>
+<div class="mt-auto pt-6 border-t border-slate-200 dark:border-primary/10">
+<div class="bg-background-dark/80 rounded-lg p-3 border border-primary/5">
+<div class="flex justify-between items-center mb-2">
+<div class="h-1.5 w-12 bg-primary/40 rounded"></div>
+<div class="h-1.5 w-4 bg-primary/20 rounded"></div>
+</div>
+<div class="space-y-1">
+<div class="h-1 w-full bg-slate-700 rounded"></div>
+<div class="h-1 w-full bg-slate-700 rounded"></div>
+<div class="h-1 w-3/4 bg-slate-700 rounded"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="flex-shrink-0 w-full lg:w-1/4 group">
+<div class="bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-primary/20 p-8 rounded-xl hover:border-primary/50 transition-all duration-300 h-full flex flex-col step-gradient">
+<div class="flex items-center justify-between mb-8">
+<span class="text-5xl font-black text-primary/20 group-hover:text-primary/40 transition-colors italic">04</span>
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+<span class="material-icons">analytics</span>
+</div>
+</div>
+<h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Monitor &amp; Rank</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-8">
+                                Track your SERP progress from a single dashboard. Real-time monitoring for uptime and de-indexing protection.
+                            </p>
+<div class="mt-auto pt-6 border-t border-slate-200 dark:border-primary/10">
+<div class="bg-background-dark/80 rounded-lg p-3 border border-primary/5 flex items-end gap-1 h-14">
+<div class="w-full h-1/4 bg-primary/20 rounded-t-sm"></div>
+<div class="w-full h-2/4 bg-primary/30 rounded-t-sm"></div>
+<div class="w-full h-3/4 bg-primary/40 rounded-t-sm"></div>
+<div class="w-full h-full bg-primary rounded-t-sm"></div>
+<div class="w-full h-2/3 bg-primary/40 rounded-t-sm"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- CTA Footer -->
+<div class="mt-24 text-center">
+<div class="inline-flex flex-col items-center">
+<p class="text-slate-600 dark:text-slate-400 mb-8 max-w-lg">
+                        Ready to dominate the search results? Join 500+ SEO professionals building with SEOCloud.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<a class="bg-primary hover:bg-primary/90 text-white px-10 py-4 rounded-xl font-bold text-lg shadow-lg shadow-primary/20 flex items-center gap-2 transition-all" href="#">
+                            View Pricing Plans
+                            <span class="material-icons">arrow_forward</span>
+</a>
+<a class="bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-900 dark:text-white px-10 py-4 rounded-xl font-bold text-lg transition-all" href="#">
+                            Book a Demo
+                        </a>
+</div>
+<div class="mt-8 flex items-center gap-6 opacity-60 grayscale hover:grayscale-0 transition-all">
+<img alt="Trustpilot" class="h-6" data-alt="Trustpilot review score logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBed2L8J-C59cix4VXETLaCkyTDn6wMF5bOUiUMpRS8gIIYcdUwalH4egwWC7p9UBKZbcOpWyIGazlfP7F4lYj7cWoL5z6TvtnJXp0-48tJXAohsFVsQ4ebTLegpf6XPOV-R1TwI-f7f2aOWmDEl4J5-qEW1wVIt56s5IoHm9WLQcMD_zPLU_2z8YmuDVACk9PAfs3QumoBPmuY7h1uCoMyvz6Wsa1iXqfqE479W0aV40Ulu-2LHH5jlUVcYxBn8PjNKjVc0_CdUQg"/>
+<div class="w-px h-4 bg-slate-500"></div>
+<span class="text-sm font-semibold flex items-center gap-1">
+<span class="material-icons text-primary text-sm">verified</span>
+                            PCI Compliant
+                        </span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Map Preview Section (Technical) -->
+<section class="py-20 bg-slate-50 dark:bg-background-dark/50 border-y border-primary/10">
+<div class="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row items-center gap-16">
+<div class="lg:w-1/2">
+<h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-6">Global IP Diversity</h2>
+<p class="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
+                    Our platform utilizes 30+ data centers across the globe to ensure your PBN remains undetected. No footprints, no patterns, just distributed authority.
+                </p>
+<ul class="grid grid-cols-2 gap-4">
+<li class="flex items-center gap-2 text-sm font-medium">
+<span class="material-icons text-primary">check_circle</span> 100% Unique C-Class IPs
+                    </li>
+<li class="flex items-center gap-2 text-sm font-medium">
+<span class="material-icons text-primary">check_circle</span> Multi-CDN Support
+                    </li>
+<li class="flex items-center gap-2 text-sm font-medium">
+<span class="material-icons text-primary">check_circle</span> Automated Backups
+                    </li>
+<li class="flex items-center gap-2 text-sm font-medium">
+<span class="material-icons text-primary">check_circle</span> 99.9% Uptime SLA
+                    </li>
+</ul>
+</div>
+<div class="lg:w-1/2 w-full">
+<div class="relative rounded-xl overflow-hidden border-4 border-slate-900 shadow-2xl">
+<img alt="Global Map" class="w-full h-80 object-cover opacity-80" data-alt="Digital map showing global server network nodes" data-location="London" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3wqV3x7AVuvIBoQqqo_2Ty4htaQk5AXRMhuiSYbY0Rxr6sz-zpq_o8QOZV9g-84CarO5HKZc2ws0kp3ludilosLZYfHCpN7AFcULocM4V1kkBijwmivrBQS0DBkJitOlg5pLWswIyDxKZ91GDQQV4LVfR_Ihev-aNAoOPMKOnHT-KsWAviUnXsSHn7DW2BQDcK8-bPOBbUKAc6PEtpCVwiu7SQFZ85OZ4ug9BPjgfjOJjrC7Ou1yPrOfXGoi0NZxlKRtOnR5dbhk"/>
+<div class="absolute inset-0 bg-primary/10 mix-blend-color"></div>
+<!-- Glowing Nodes -->
+<div class="absolute top-1/3 left-1/4 w-3 h-3 bg-primary rounded-full animate-pulse shadow-[0_0_15px_rgba(56,173,167,0.8)]"></div>
+<div class="absolute top-1/2 left-1/2 w-3 h-3 bg-primary rounded-full animate-pulse shadow-[0_0_15px_rgba(56,173,167,0.8)]"></div>
+<div class="absolute bottom-1/4 right-1/3 w-3 h-3 bg-primary rounded-full animate-pulse shadow-[0_0_15px_rgba(56,173,167,0.8)]"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer Simple -->
+<footer class="py-12 border-t border-primary/5">
+<div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8 text-slate-500 text-sm">
+<div class="flex items-center gap-2 opacity-50">
+<div class="w-6 h-6 bg-primary rounded flex items-center justify-center">
+<span class="material-icons text-white text-[10px]">shield</span>
+</div>
+<span class="font-bold tracking-tighter uppercase">SEOCloud</span>
+</div>
+<p>© 2024 SEOCloud Hosting. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="hover:text-primary" href="#">Privacy Policy</a>
+<a class="hover:text-primary" href="#">Terms of Service</a>
+<a class="hover:text-primary" href="#">Contact Support</a>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SEOCloud | AI Content Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#39AEA9",
+                "mint": "#A2D5AB",
+                "cream": "#E5EFC1",
+                "turtle-dark": "#0B1614",
+                "turtle-card": "#14221F",
+                "background-dark": "#0B1614",
+              },
+              fontFamily: {
+                "display": ["Manrope"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body { font-family: 'Manrope', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(57, 174, 169, 0.1); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(57, 174, 169, 0.3); }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-turtle-dark text-slate-300 min-h-screen font-display">
+<aside class="fixed top-0 left-0 h-full w-20 flex flex-col items-center py-8 bg-turtle-card/80 border-r border-primary/10 z-50">
+<div class="mb-10 text-primary">
+<span class="material-symbols-outlined text-4xl">cloud</span>
+</div>
+<nav class="flex flex-col gap-8">
+<a class="p-3 rounded-xl bg-primary/10 text-primary transition-all hover:scale-110" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+</a>
+<a class="p-3 rounded-xl text-slate-500 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+</a>
+<a class="p-3 rounded-xl text-slate-500 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">language</span>
+</a>
+<a class="p-3 rounded-xl text-slate-500 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">analytics</span>
+</a>
+<a class="p-3 rounded-xl text-slate-500 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+</a>
+</nav>
+<div class="mt-auto">
+<img alt="User" class="w-10 h-10 rounded-full border-2 border-primary/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoaQX-DFMxEQ5_4NWoxIe_8Fhu2qs-Pg-eDpLei2aAN_Qote2U7Qfves1C4WCw-RUF28O1tGptSHFhJudKC9EsQeApa-sUgE2UBinY6XmV3_gfL4uUtH6F7CcM_HPGkVpWF44RNC2FBSyWHAqKHbYImEqnDO1ZxpLZOX6ktXlcW6Zgaz2xBmWV9m8fhX-e3btIH7TON7dzIb9u9p74mCUMUzALoAwS21zJHgeTQMkOtnVPWxmySzZy7dA5OrVy3w8f14kVz-7Fv3k"/>
+</div>
+</aside>
+<main class="pl-20 min-h-screen">
+<header class="p-8 flex items-center justify-between max-w-7xl mx-auto w-full">
+<div>
+<h1 class="text-2xl font-bold text-cream">AI Content Manager</h1>
+<p class="text-slate-500 text-sm">Automate and manage your PBN content strategy</p>
+</div>
+<div class="flex gap-4">
+<button class="flex items-center gap-2 px-6 py-2.5 rounded-lg bg-primary text-turtle-dark font-bold hover:brightness-110 transition-all">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Generate New Post</span>
+</button>
+<button class="flex items-center gap-2 px-6 py-2.5 rounded-lg border border-primary/20 bg-primary/5 text-primary font-semibold hover:bg-primary/10 transition-all">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span>Schedule</span>
+</button>
+<button class="flex items-center gap-2 px-6 py-2.5 rounded-lg text-slate-400 hover:text-cream transition-all">
+<span class="material-symbols-outlined text-[18px]">description</span>
+<span>Drafts</span>
+</button>
+</div>
+</header>
+<div class="p-8 max-w-7xl mx-auto w-full grid grid-cols-12 gap-8">
+<section class="col-span-12 lg:col-span-8">
+<div class="bg-turtle-card border border-primary/10 rounded-xl p-8 shadow-2xl">
+<div class="flex items-center gap-4 mb-8">
+<div class="p-3 rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined">smart_toy</span>
+</div>
+<div>
+<h2 class="text-lg font-bold text-cream">New Content Creation</h2>
+<p class="text-sm text-slate-500">Let AI write high-converting articles for your blogs</p>
+</div>
+</div>
+<form class="space-y-6">
+<div class="grid grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-xs font-bold uppercase tracking-wider text-slate-500">Target Blog</label>
+<div class="relative">
+<select class="w-full bg-turtle-dark/50 border border-primary/10 rounded-lg px-4 py-3 text-sm focus:ring-1 focus:ring-primary focus:border-primary appearance-none outline-none text-slate-300">
+<option>TechNiche Hub (techniche.io)</option>
+<option>SEO Growth Blog (growthseo.net)</option>
+<option>Crypto Daily News (cryptodaily.com)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 text-slate-500 pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold uppercase tracking-wider text-slate-500">Content Mode</label>
+<div class="flex p-1 bg-turtle-dark/50 rounded-lg border border-primary/10">
+<button class="flex-1 py-2 text-sm font-bold rounded-md bg-primary text-turtle-dark" type="button">Auto</button>
+<button class="flex-1 py-2 text-sm font-medium text-slate-500 hover:text-primary transition-colors" type="button">Custom</button>
+<button class="flex-1 py-2 text-sm font-medium text-slate-500 hover:text-primary transition-colors" type="button">Trending</button>
+</div>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold uppercase tracking-wider text-slate-500">Target Keywords</label>
+<div class="bg-turtle-dark/50 border border-primary/10 rounded-lg p-3 min-h-[120px]">
+<div class="flex flex-wrap gap-2 mb-3">
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary/20 text-primary text-xs font-semibold border border-primary/30">
+                                    PBN SEO <span class="material-symbols-outlined text-xs cursor-pointer">close</span>
+</span>
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary/20 text-primary text-xs font-semibold border border-primary/30">
+                                    Backlink Strategy <span class="material-symbols-outlined text-xs cursor-pointer">close</span>
+</span>
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary/20 text-primary text-xs font-semibold border border-primary/30">
+                                    2024 Trends <span class="material-symbols-outlined text-xs cursor-pointer">close</span>
+</span>
+</div>
+<input class="w-full bg-transparent border-none focus:ring-0 text-sm p-0 text-slate-300" placeholder="Type a keyword and press Enter..." type="text"/>
+</div>
+</div>
+<div class="flex items-center justify-between pt-4 border-t border-primary/10">
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<input checked="" class="rounded border-primary/20 text-primary focus:ring-primary bg-transparent" type="checkbox"/>
+<span class="text-xs text-slate-500">Include AI images</span>
+</div>
+<div class="flex items-center gap-2">
+<input checked="" class="rounded border-primary/20 text-primary focus:ring-primary bg-transparent" type="checkbox"/>
+<span class="text-xs text-slate-500">Internal linking</span>
+</div>
+</div>
+<button class="px-8 py-3 rounded-lg bg-mint text-turtle-dark font-bold hover:scale-[1.02] transition-transform flex items-center gap-2" type="button">
+<span class="material-symbols-outlined">bolt</span>
+                            Generate Article
+                        </button>
+</div>
+</form>
+</div>
+</section>
+<aside class="col-span-12 lg:col-span-4 space-y-8">
+<div class="bg-turtle-card border border-primary/10 rounded-xl p-6 shadow-2xl">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-bold flex items-center gap-2 text-cream">
+<span class="material-symbols-outlined text-primary text-[18px]">calendar_month</span>
+                        Content Calendar
+                    </h3>
+<div class="flex gap-2">
+<button class="p-1 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[18px]">chevron_left</span></button>
+<span class="text-xs font-bold uppercase tracking-wide text-slate-400 self-center">October 2024</span>
+<button class="p-1 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[18px]">chevron_right</span></button>
+</div>
+</div>
+<div class="grid grid-cols-7 gap-1 text-center mb-4">
+<div class="text-[10px] font-bold text-slate-600">M</div>
+<div class="text-[10px] font-bold text-slate-600">T</div>
+<div class="text-[10px] font-bold text-slate-600">W</div>
+<div class="text-[10px] font-bold text-slate-600">T</div>
+<div class="text-[10px] font-bold text-slate-600">F</div>
+<div class="text-[10px] font-bold text-slate-600">S</div>
+<div class="text-[10px] font-bold text-slate-600">S</div>
+</div>
+<div class="grid grid-cols-7 gap-1">
+<div class="h-8 flex items-center justify-center text-xs text-slate-700">28</div>
+<div class="h-8 flex items-center justify-center text-xs text-slate-700">29</div>
+<div class="h-8 flex items-center justify-center text-xs text-slate-700">30</div>
+<div class="h-8 flex items-center justify-center text-xs rounded-lg border border-primary/5 text-slate-400">1</div>
+<div class="h-8 flex items-center justify-center text-xs rounded-lg border border-primary/10 relative text-slate-400">
+                        2
+                        <span class="absolute bottom-1 w-1 h-1 bg-mint rounded-full"></span>
+</div>
+<div class="h-8 flex items-center justify-center text-xs rounded-lg border border-primary/5 text-slate-400">3</div>
+<div class="h-8 flex items-center justify-center text-xs rounded-lg border border-primary/5 text-slate-400">4</div>
+<div class="h-8 flex items-center justify-center text-xs rounded-lg border border-primary/5 text-slate-400">5</div>
+<div class="h-8 flex items-center justify-center text-xs rounded-lg bg-mint/20 text-mint font-bold">6</div>
+<div class="h-8 flex items-center justify-center text-xs rounded-lg border border-primary/10 relative text-slate-400">
+                        7
+                        <span class="absolute bottom-1 w-1 h-1 bg-primary rounded-full"></span>
+</div>
+<div class="h-8 flex items-center justify-center text-xs rounded-lg border border-primary/5 text-slate-400">8</div>
+<div class="h-8 flex items-center justify-center text-xs rounded-lg border border-primary/5 text-slate-400">9</div>
+<div class="h-8 flex items-center justify-center text-xs rounded-lg border border-primary/10 relative text-slate-400">
+                        10
+                        <span class="absolute bottom-1 w-1 h-1 bg-mint rounded-full"></span>
+</div>
+<div class="h-8 flex items-center justify-center text-xs rounded-lg border border-primary/5 text-slate-400">11</div>
+<div class="h-8 flex items-center justify-center text-xs rounded-lg border border-primary/5 text-slate-400">12</div>
+<div class="h-8 flex items-center justify-center text-xs rounded-lg border border-primary/5 text-slate-400">13</div>
+<div class="h-8 flex items-center justify-center text-xs rounded-lg border border-primary/5 text-slate-400">14</div>
+<div class="h-8 flex items-center justify-center text-xs rounded-lg border border-primary/10 relative text-slate-400">
+                        15
+                        <span class="absolute bottom-1 w-1 h-1 bg-primary rounded-full"></span>
+</div>
+<div class="h-8 flex items-center justify-center text-xs rounded-lg border border-primary/5 text-slate-400">16</div>
+<div class="h-8 flex items-center justify-center text-xs rounded-lg border border-primary/5 text-slate-400">17</div>
+<div class="h-8 flex items-center justify-center text-xs rounded-lg border border-primary/5 text-slate-400">18</div>
+</div>
+<div class="mt-6 space-y-3">
+<div class="flex items-center justify-between p-3 rounded bg-turtle-dark/40 border-l-4 border-mint">
+<div class="text-[10px]">
+<p class="font-bold text-cream">Scale PBNs in 2024</p>
+<p class="text-slate-500">Tomorrow, 10:00 AM</p>
+</div>
+<span class="material-symbols-outlined text-slate-600 text-[18px]">more_vert</span>
+</div>
+</div>
+</div>
+<div class="bg-gradient-to-br from-primary/20 to-transparent border border-primary/10 rounded-xl p-6">
+<h3 class="text-xs font-bold uppercase tracking-wider text-primary mb-4">AI Performance</h3>
+<div class="flex items-end gap-2">
+<span class="text-3xl font-bold text-cream">98.2%</span>
+<span class="text-xs text-mint mb-1">Human-like score</span>
+</div>
+<div class="mt-4 w-full bg-turtle-dark/80 h-1.5 rounded-full overflow-hidden">
+<div class="bg-mint h-full w-[98%]"></div>
+</div>
+</div>
+</aside>
+<section class="col-span-12">
+<div class="bg-turtle-card border border-primary/10 rounded-xl shadow-2xl overflow-hidden">
+<div class="p-6 flex items-center justify-between border-b border-primary/10">
+<h3 class="font-bold text-cream">Recent Posts</h3>
+<div class="flex gap-2">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2 text-slate-500 text-[18px]">search</span>
+<input class="pl-10 pr-4 py-2 bg-turtle-dark/50 border border-primary/10 rounded-lg text-xs outline-none focus:ring-1 focus:ring-primary text-slate-300" placeholder="Filter posts..." type="text"/>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="text-xs font-bold uppercase tracking-wider text-slate-500 bg-turtle-dark/50">
+<th class="px-6 py-4">Article Title</th>
+<th class="px-6 py-4">Target Blog</th>
+<th class="px-6 py-4 text-center">Status</th>
+<th class="px-6 py-4">Created Date</th>
+<th class="px-6 py-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-primary/5">
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-turtle-dark flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px] text-slate-600">image</span>
+</div>
+<span class="text-sm font-medium text-cream">10 Secrets to High DR Link Building</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-500">TechNiche Hub</td>
+<td class="px-6 py-4">
+<div class="flex justify-center">
+<span class="px-2 py-1 rounded text-[10px] font-bold uppercase bg-mint/10 text-mint border border-mint/20">Live</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-500">Oct 24, 2024</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-3 text-slate-500">
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="hover:text-red-400 transition-colors"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-turtle-dark flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px] text-slate-600">article</span>
+</div>
+<span class="text-sm font-medium text-cream">Mastering Schema Markup for PBNs</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-500">SEO Growth Blog</td>
+<td class="px-6 py-4">
+<div class="flex justify-center">
+<span class="px-2 py-1 rounded text-[10px] font-bold uppercase bg-primary/10 text-primary border border-primary/20">Scheduled</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-500">Oct 26, 2024</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-3 text-slate-500">
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="hover:text-red-400 transition-colors"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-turtle-dark flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px] text-slate-600">text_fields</span>
+</div>
+<span class="text-sm font-medium text-cream">Cryptocurrency Trends for Q4 2024</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-500">Crypto Daily News</td>
+<td class="px-6 py-4">
+<div class="flex justify-center">
+<span class="px-2 py-1 rounded text-[10px] font-bold uppercase bg-slate-800 text-slate-500 border border-slate-700">Draft</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-500">Oct 22, 2024</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-3 text-slate-500">
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="hover:text-red-400 transition-colors"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</div>
+</main>
+
+</body></html>
